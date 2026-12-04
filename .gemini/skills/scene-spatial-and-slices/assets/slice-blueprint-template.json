@@ -1,0 +1,79 @@
+{
+  "video_id": "example-video-01",
+  "slice_index": 1,
+  "time_range_sec": [0, 10],
+  "fps": 30,
+  "cut_type": "hard_cut",
+  "coordinate_space": {
+    "width": 1920,
+    "height": 1080,
+    "unit": "px",
+    "contact_tolerance": 2.0
+  },
+  "asset_audit": {
+    "reuse_from_global": [
+      {
+        "id": "char_arjun",
+        "entity_class": "human",
+        "path": "global-assets/characters/arjun-rig"
+      },
+      {
+        "id": "prop_water_glass",
+        "entity_class": "non_living",
+        "path": "global-assets/props/water-glass"
+      }
+    ],
+    "create_new": [
+      {
+        "id": "scene_kitchen_table",
+        "target_path": "videos/example-video-01/shared-scenes/kitchen-table",
+        "art_notes": "Warm morning palette, 3px dark-brown outline matching style-guide.md"
+      }
+    ]
+  },
+  "entities": {
+    "char_arjun": {
+      "entity_class": "human",
+      "allow_acrobatic_rotation": false,
+      "keyframes": [
+        { "t": 0, "x": 400, "y": 540, "z": 55, "rot_horizontal_deg": 90, "rot_normal_deg": 0, "anchors": { "hand_right": { "x": 450, "y": 510, "z": 58 } } },
+        { "t": 3, "x": 440, "y": 540, "z": 55, "rot_horizontal_deg": 90, "rot_normal_deg": 0, "anchors": { "hand_right": { "x": 520, "y": 500, "z": 60 } } },
+        { "t": 6, "x": 440, "y": 540, "z": 55, "rot_horizontal_deg": 90, "rot_normal_deg": 0, "anchors": { "hand_right": { "x": 480, "y": 430, "z": 62 } } },
+        { "t": 10, "x": 440, "y": 540, "z": 55, "rot_horizontal_deg": 90, "rot_normal_deg": 0, "anchors": { "hand_right": { "x": 520, "y": 500, "z": 60 } } }
+      ]
+    },
+    "prop_water_glass": {
+      "entity_class": "non_living",
+      "keyframes": [
+        { "t": 0, "x": 520, "y": 500, "z": 60, "rot_horizontal_deg": 0, "rot_normal_deg": 0, "attached_to": null },
+        { "t": 3, "x": 520, "y": 500, "z": 60, "rot_horizontal_deg": 0, "rot_normal_deg": 0, "attached_to": "char_arjun.hand_right" },
+        { "t": 6, "x": 480, "y": 430, "z": 62, "rot_horizontal_deg": 0, "rot_normal_deg": -35, "attached_to": "char_arjun.hand_right" },
+        { "t": 10, "x": 520, "y": 500, "z": 60, "rot_horizontal_deg": 0, "rot_normal_deg": 0, "attached_to": null }
+      ]
+    }
+  },
+  "interactions": [
+    {
+      "t": 3,
+      "type": "grab",
+      "actor": "char_arjun",
+      "actor_anchor": "hand_right",
+      "target": "prop_water_glass"
+    },
+    {
+      "t": 6,
+      "type": "hold",
+      "actor": "char_arjun",
+      "actor_anchor": "hand_right",
+      "target": "prop_water_glass"
+    },
+    {
+      "t": 10,
+      "type": "release",
+      "actor": "char_arjun",
+      "actor_anchor": "hand_right",
+      "target": "prop_water_glass"
+    }
+  ],
+  "approval_status": "pending"
+}

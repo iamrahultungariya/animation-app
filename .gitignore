@@ -1,11 +1,15 @@
 node_modules/
 dist/
 dist-studio/
+build/
 out/
 .next/
+.vite/
 *.log
+*.local
+.env
+.env.*
 .DS_Store
+Thumbs.db
 __pycache__/
 *.pyc
-
-apple-story-studio/build/
