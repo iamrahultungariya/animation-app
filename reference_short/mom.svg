@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720" width="400" height="720">
+  <g id="mom-character">
+    <!-- Back Hair Bun with Gold Hairpin -->
+    <g id="mom-hair-back">
+      <path d="M270,104 C308,106 328,138 318,172 C308,200 282,210 262,198 Z"
+            fill="#1B1921" stroke="#141218" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M292,122 C306,128 310,148 302,165"
+            fill="none" stroke="#45414F" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+      <path d="M276,125 C284,132 288,145 286,158"
+            fill="none" stroke="#E8BE5A" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Torso, Blouse & Saree -->
+    <g id="mom-torso">
+      <!-- Graceful Neck -->
+      <path d="M174,205 L210,210 L204,252 L166,246 Z"
+            fill="#F4C493" stroke="#231B18" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M173,212 C186,222 198,224 208,218 L207,230 C196,234 184,232 172,224 Z"
+            fill="#D49562" opacity="0.55"/>
+
+      <!-- Lower Saree Skirt / Hip Drape -->
+      <path d="M74,408 L188,402 C214,445 218,510 194,578 C168,645 120,690 74,710 Z"
+            fill="#698AE8" stroke="#1C1921" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Saree Cel-Shaded Pleats & Highlight -->
+      <path d="M74,442 C105,456 126,512 110,596 C98,652 84,686 74,706 Z"
+            fill="#4A68C4" opacity="0.48"/>
+      <path d="M150,420 C176,465 178,525 154,595 C142,628 128,650 116,668"
+            fill="none" stroke="#96B2FA" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+      <!-- Gold Trim -->
+      <path d="M74,474 C115,442 152,415 186,402"
+            fill="none" stroke="#E5B94E" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M74,476 C115,444 152,417 186,404"
+            fill="none" stroke="#1C1921" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Midriff / Waist Skin -->
+      <path d="M148,378 L194,376 L188,405 L128,408 Z"
+            fill="#F4C493" stroke="#231B18" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Navy Blouse Torso -->
+      <path d="M108,242 C142,226 196,230 226,252 L202,380 L118,382 L78,315 Z"
+            fill="#34447A" stroke="#1C1921" stroke-width="3.2" stroke-linejoin="round"/>
+
+      <!-- Saree Pallu (Diagonal Drape with Gold Border) -->
+      <path d="M150,236 C126,240 100,266 74,308 L74,474 C104,448 134,420 156,392 C148,364 148,325 170,278 C178,258 172,240 150,236 Z"
+            fill="#7695ED" stroke="#1C1921" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Soft Pallu Highlight -->
+      <path d="M138,254 C114,274 96,304 82,340 L82,425 C106,406 126,386 140,366 C136,336 142,294 154,268 Z"
+            fill="#98B3FA" opacity="0.45"/>
+      <!-- Pallu Gold Zari Border -->
+      <path d="M148,238 C166,244 174,258 166,278 C144,325 144,364 152,392 C132,418 104,445 74,470"
+            fill="none" stroke="#E5B94E" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M74,362 C102,368 128,380 146,393"
+            fill="none" stroke="#425EB8" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+
+      <!-- Navy Blouse Short Sleeve with Gold Piping -->
+      <path d="M196,246 C224,244 242,262 238,292 L222,348 L174,336 L182,272 Z"
+            fill="#3A4C87" stroke="#1C1921" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M175,335 L221,347" fill="none" stroke="#E5B94E" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bent Left Arm + Gold Bangles -->
+    <g id="mom-arm">
+      <path d="M174,336 L220,348 L206,396 C202,408 192,414 176,414 L74,414 L74,376 L158,376 L168,354 Z"
+            fill="#F7CC9E" stroke="#231B18" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M176,348 L212,358 L200,396 C196,404 188,408 175,408 L76,408 L76,398 L168,398 C180,398 188,392 192,380 Z"
+            fill="#E3A870" opacity="0.5"/>
+      <!-- Delicate Gold Bangles -->
+      <line x1="92" y1="376" x2="92" y2="414" stroke="#E5B94E" stroke-width="4.5"/>
+      <line x1="100" y1="376" x2="100" y2="414" stroke="#E5B94E" stroke-width="3.5"/>
+    </g>
+
+    <!-- Head, Glossy Hair, Expressive Beautiful Eyes & Gentle Concerned Expression -->
+    <g id="mom-head" transform="rotate(9 205 145)">
+      <!-- Head Base -->
+      <path d="M150,130 C148,84 180,54 220,56 C260,58 286,90 282,138 C278,186 244,222 206,220 C168,218 151,178 150,130 Z"
+            fill="#F9CEA0" stroke="#231B18" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Cel-Shaded Warm Sunlit Left Cheek / Shadow Right Jaw -->
+      <path d="M235,62 C266,72 284,102 280,142 C276,184 244,218 208,218 C230,192 246,158 248,118 C249,92 244,74 235,62 Z"
+            fill="#E3A66F" opacity="0.55"/>
+
+      <!-- Soft Cheek Blush -->
+      <ellipse cx="174" cy="158" rx="14" ry="8" fill="#F27D7D" opacity="0.32"/>
+      <ellipse cx="248" cy="160" rx="14" ry="8" fill="#F27D7D" opacity="0.28"/>
+
+      <!-- Ear + Small Gold Jhumka / Stud Earring -->
+      <path d="M275,142 C290,138 296,154 288,168 C280,180 268,180 264,170"
+            fill="#EBB37E" stroke="#231B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="276" cy="176" r="5" fill="#E5B94E" stroke="#231B18" stroke-width="1.8"/>
+      <path d="M271,181 L281,181 L284,190 L268,190 Z" fill="#E5B94E" stroke="#231B18" stroke-width="1.6"/>
+
+      <!-- Glossy Center-Parted Hair -->
+      <path d="M148,122 C146,72 180,44 222,46 C266,48 292,84 285,138 L274,142 C270,114 256,90 230,82 C222,80 218,74 216,68 C213,76 204,82 190,84 C168,86 156,102 148,122 Z"
+            fill="#1B1921" stroke="#141218" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M168,78 C184,64 202,60 212,62" fill="none" stroke="#4F4B59" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      <path d="M234,62 C252,66 266,80 272,96" fill="none" stroke="#4F4B59" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Delicate Sindoor -->
+      <path d="M216,52 C219,52 221,62 218,74 C216,80 213,80 212,73 C211,62 213,52 216,52 Z"
+            fill="#D62424"/>
+
+      <!-- Neat Red Bindi -->
+      <circle cx="215" cy="96" r="5.2" fill="#D62424"/>
+
+      <!-- Gentle Arched Eyebrows -->
+      <path d="M168,108 C178,99 192,100 198,107"
+            fill="none" stroke="#1C1921" stroke-width="3" stroke-linecap="round"/>
+      <path d="M232,108 C240,101 254,102 260,110"
+            fill="none" stroke="#1C1921" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Beautiful Expressive Eyes -->
+      <g id="mom-eyes">
+        <ellipse cx="185" cy="130" rx="14" ry="16" fill="#FFFFFF" stroke="#1C1921" stroke-width="2.5"/>
+        <ellipse cx="186" cy="131" rx="9.5" ry="12" fill="#3B2314"/>
+        <ellipse cx="186" cy="131" rx="5.5" ry="7" fill="#120B07"/>
+        <circle cx="182" cy="125" r="3.4" fill="#FFFFFF"/>
+        <circle cx="190" cy="135" r="1.6" fill="#FFFFFF"/>
+        <path d="M169,124 C176,112 194,112 200,124" fill="none" stroke="#1C1921" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M169,124 L164,120" fill="none" stroke="#1C1921" stroke-width="2.2" stroke-linecap="round"/>
+
+        <ellipse cx="242" cy="132" rx="14" ry="16" fill="#FFFFFF" stroke="#1C1921" stroke-width="2.5"/>
+        <ellipse cx="241" cy="133" rx="9.5" ry="12" fill="#3B2314"/>
+        <ellipse cx="241" cy="133" rx="5.5" ry="7" fill="#120B07"/>
+        <circle cx="237" cy="127" r="3.4" fill="#FFFFFF"/>
+        <circle cx="245" cy="137" r="1.6" fill="#FFFFFF"/>
+        <path d="M227,126 C234,114 252,114 257,126" fill="none" stroke="#1C1921" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M257,126 L262,122" fill="none" stroke="#1C1921" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Delicate Nose -->
+      <path d="M212,140 C215,148 213,154 205,155"
+            fill="none" stroke="#231B18" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- Cute Softly Parted Concerned Mouth -->
+      <g id="mom-mouth">
+        <path d="M194,183 C200,175 216,175 222,183 C224,189 218,194 208,194 C198,194 192,189 194,183 Z"
+              fill="#B83B4B" stroke="#231B18" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M197,181 C203,178 213,178 219,181 L217,184 L199,184 Z"
+              fill="#FFFDF9"/>
+        <path d="M202,191 C206,192 210,192 214,191"
+              fill="none" stroke="#E88B97" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

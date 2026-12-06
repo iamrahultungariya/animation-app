@@ -1,7 +1,13 @@
+import { useState } from 'react';
 import { ControlSidebar } from './components/ControlSidebar';
+import { EnvironmentStage } from './components/EnvironmentStage';
 import { RigStage } from './components/RigStage';
+import { ShortsPlayer } from './components/ShortsPlayer';
+import { VoiceAuditionStage } from './components/VoiceAuditionStage';
 
 export default function App() {
+  const [tab, setTab] = useState<'shorts' | 'rig' | 'env' | 'auditions'>('auditions');
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white/90 backdrop-blur-sm sticky top-0 z-10">
@@ -11,21 +17,74 @@ export default function App() {
               SVG Rig Studio
             </h1>
             <p className="text-xs text-slate-500">
-              Minimal Light-Theme Reusable Character Viewer &amp; GSAP Motion Tester
+              YouTube Shorts Animator &amp; Reusable Character Rig Viewer
             </p>
           </div>
-          <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-            React 19 + Tailwind v4 + GSAP
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setTab('shorts')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                tab === 'shorts'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Shorts Video (6.3s)
+            </button>
+            <button
+              onClick={() => setTab('rig')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                tab === 'rig'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Rig Studio
+            </button>
+            <button
+              onClick={() => setTab('env')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                tab === 'env'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Environment Kit
+            </button>
+            <button
+              onClick={() => setTab('auditions')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                tab === 'auditions'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Voice Auditions
+            </button>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
-        <div className="flex-1 min-w-0">
-          <RigStage />
-        </div>
-        <ControlSidebar />
-      </main>
+      {tab === 'shorts' ? (
+        <main className="mx-auto flex max-w-5xl flex-col items-center px-4 py-6 sm:px-6">
+          <ShortsPlayer />
+        </main>
+      ) : tab === 'rig' ? (
+        <main className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
+          <div className="flex-1 min-w-0">
+            <RigStage />
+          </div>
+          <ControlSidebar />
+        </main>
+      ) : tab === 'env' ? (
+        <main className="mx-auto flex max-w-7xl flex-col px-4 py-6 sm:px-6">
+          <EnvironmentStage />
+        </main>
+      ) : (
+        <main className="mx-auto flex max-w-7xl flex-col px-4 py-6 sm:px-6">
+          <VoiceAuditionStage />
+        </main>
+      )}
     </div>
   );
 }

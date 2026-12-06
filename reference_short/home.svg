@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1242 2208" width="1242" height="2208">
+  <defs>
+    <!-- Damask Wallpaper Motif -->
+    <g id="damaskMotif" fill="#FBE6B7" opacity="0.32">
+      <path d="M0,-28 C6,-20 6,-10 0,-4 C-6,-10 -6,-20 0,-28 Z"/>
+      <path d="M0,-4 C14,-12 22,-4 16,6 C10,12 4,8 0,4 C-4,8 -10,12 -16,6 C-22,-4 -14,-12 0,-4 Z"/>
+      <path d="M0,4 C10,12 12,24 0,30 C-12,24 -10,12 0,4 Z"/>
+      <circle cx="-18" cy="-12" r="3"/>
+      <circle cx="18" cy="-12" r="3"/>
+    </g>
+
+    <!-- Clip Paths -->
+    <clipPath id="doorwayClip">
+      <rect x="262" y="302" width="700" height="1356"/>
+    </clipPath>
+    <clipPath id="kitchenClip">
+      <rect x="468" y="445" width="374" height="880"/>
+    </clipPath>
+    <clipPath id="upperJaaliClip">
+      <polygon points="902,380 1242,205 1242,780 902,805"/>
+    </clipPath>
+    <clipPath id="lowerJaaliClip">
+      <polygon points="902,1055 1242,1085 1242,1755 902,1550"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 1. HALLWAY / LIVING ROOM (BACKGROUND LAYER) ==================== -->
+  <g id="hallway-interior" clip-path="url(#doorwayClip)">
+    <!-- Hallway Left Perspective Wall & Back Wall -->
+    <polygon points="262,302 442,418 442,1325 262,1410" fill="#E8B076"/>
+    <rect x="442" y="302" width="520" height="1023" fill="#D4845A"/>
+    <!-- Ceiling / Top Header Perspective Plane -->
+    <polygon points="262,302 962,302 868,418 442,418" fill="#B86240"/>
+
+    <!-- Damask Wallpaper Motifs -->
+    <use href="#damaskMotif" x="330" y="370"/>
+    <use href="#damaskMotif" x="455" y="370"/>
+    <use href="#damaskMotif" x="580" y="370"/>
+    <use href="#damaskMotif" x="705" y="370"/>
+    <use href="#damaskMotif" x="830" y="370"/>
+
+    <use href="#damaskMotif" x="330" y="510"/>
+    <use href="#damaskMotif" x="330" y="650"/>
+    <use href="#damaskMotif" x="330" y="790"/>
+    <use href="#damaskMotif" x="330" y="930"/>
+    <use href="#damaskMotif" x="330" y="1070"/>
+
+    <use href="#damaskMotif" x="405" y="510" transform="scale(0.85) translate(70,90)"/>
+    <use href="#damaskMotif" x="405" y="650" transform="scale(0.85) translate(70,115)"/>
+    <use href="#damaskMotif" x="405" y="790" transform="scale(0.85) translate(70,140)"/>
+
+    <!-- Hallway Mint Terrazzo Floor -->
+    <rect x="262" y="1325" width="700" height="333" fill="#9BB3A4" stroke="#1E2822" stroke-width="2"/>
+    <g fill="#6E8778" opacity="0.55">
+      <polygon points="320,1430 330,1425 327,1438"/>
+      <polygon points="430,1480 442,1475 438,1488"/>
+      <polygon points="580,1415 592,1412 588,1424"/>
+      <polygon points="690,1490 704,1485 698,1498"/>
+      <polygon points="780,1435 790,1430 786,1442"/>
+      <polygon points="360,1545 372,1540 368,1552"/>
+      <polygon points="620,1555 634,1550 628,1562"/>
+    </g>
+    <!-- Dark Teal Floor Border Strips -->
+    <rect x="262" y="1370" width="700" height="22" fill="#46756D" stroke="#233D39" stroke-width="1.5"/>
+    <rect x="262" y="1588" width="700" height="28" fill="#46756D" stroke="#233D39" stroke-width="1.5"/>
+
+    <!-- Geometric Butterfly / Kite Tile Inlays -->
+    <g id="hallway-inlays" stroke="#1E2421" stroke-width="2">
+      <polygon points="480,1445 512,1430 512,1460" fill="#3B6998"/>
+      <polygon points="544,1445 512,1430 512,1460" fill="#E0A838"/>
+      <polygon points="480,1515 512,1500 512,1530" fill="#3B6998"/>
+      <polygon points="544,1515 512,1500 512,1530" fill="#D94B38"/>
+      <polygon points="390,1575 430,1555 430,1595" fill="#457A54"/>
+      <polygon points="470,1575 430,1555 430,1595" fill="#3B6998"/>
+    </g>
+
+    <!-- 3D Left Bed / Diwan -->
+    <g id="hallway-bed">
+      <polygon points="262,1415 415,1335 425,1380 262,1465" fill="#1C2922" opacity="0.35"/>
+      <path d="M262,1350 L405,1275 L405,1325 L262,1410 Z" fill="#4A2113" stroke="#1A0B06" stroke-width="3"/>
+      <path d="M368,1345 L388,1334 L388,1385 L370,1392 Z" fill="#5E2B19" stroke="#1A0B06" stroke-width="2.5"/>
+      <polygon points="262,1150 375,1135 405,1185 405,1282 262,1358" fill="#324D8A" stroke="#111829" stroke-width="3"/>
+      <polygon points="262,1150 375,1135 405,1185 292,1212" fill="#4E6FBD" stroke="#111829" stroke-width="2.5"/>
+      <rect x="295" y="1218" width="52" height="58" rx="6" fill="#7D2929" opacity="0.85" transform="skewY(-12)"/>
+      <circle cx="322" cy="1205" r="14" fill="none" stroke="#9BB4E8" stroke-width="2.5" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- ==================== 2. KITCHEN INTERIOR (FOREGROUND INSIDE KITCHEN OPENING!) ==================== -->
+  <g id="kitchen-interior" clip-path="url(#kitchenClip)">
+    <!-- Back Wall (Bright Cream Tiles) -->
+    <rect x="468" y="445" width="374" height="645" fill="#EFE4C8"/>
+    <g stroke="#CDBB96" stroke-width="1.2" opacity="0.8">
+      <line x1="468" y1="665" x2="842" y2="665"/>
+      <line x1="468" y1="690" x2="842" y2="690"/>
+      <line x1="468" y1="715" x2="842" y2="715"/>
+      <line x1="468" y1="740" x2="842" y2="740"/>
+      <line x1="468" y1="765" x2="842" y2="765"/>
+      <line x1="468" y1="790" x2="842" y2="790"/>
+      <line x1="468" y1="815" x2="842" y2="815"/>
+      <line x1="468" y1="840" x2="842" y2="840"/>
+      <line x1="590" y1="640" x2="590" y2="860"/>
+      <line x1="632" y1="640" x2="632" y2="860"/>
+      <line x1="674" y1="640" x2="674" y2="860"/>
+      <line x1="716" y1="640" x2="716" y2="860"/>
+      <line x1="758" y1="640" x2="758" y2="860"/>
+      <line x1="800" y1="640" x2="800" y2="860"/>
+    </g>
+
+    <!-- Left 3D Kitchen Side Wall (Converging Depth) -->
+    <polygon points="468,445 556,495 556,1090 468,1135" fill="#D4C29E" stroke="#5A4B35" stroke-width="1.5"/>
+
+    <!-- Upper Wall Cabinets (3D Extruded Depth, Crisp OG Red & Green) -->
+    <polygon points="564,460 582,475 582,642 564,630" fill="#4A1512" stroke="#1E1414" stroke-width="2"/>
+    <rect x="582" y="475" width="78" height="167" fill="#7D241E" stroke="#1E1414" stroke-width="2.5"/>
+    <rect x="660" y="475" width="114" height="167" fill="#3E823C" stroke="#1E1414" stroke-width="2.5"/>
+    <rect x="774" y="475" width="68" height="167" fill="#6E1F1A" stroke="#1E1414" stroke-width="2.5"/>
+    <polygon points="564,630 582,642 842,642 842,656 572,656" fill="#2A1C16" opacity="0.32"/>
+
+    <!-- 3D Chimney / Exhaust Hood -->
+    <polygon points="738,595 816,595 842,654 692,654" fill="#2E352F" stroke="#141715" stroke-width="2.5"/>
+    <polygon points="692,654 738,595 738,654" fill="#1E241F"/>
+    <rect x="692" y="654" width="150" height="34" fill="#3A423B" stroke="#141715" stroke-width="2.5"/>
+    <polygon points="692,688 842,688 842,702 702,702" fill="#181C19" opacity="0.45"/>
+    <circle cx="764" cy="671" r="2.5" fill="#9CA3AF"/>
+    <circle cx="777" cy="671" r="2.5" fill="#9CA3AF"/>
+    <circle cx="790" cy="671" r="2.5" fill="#9CA3AF"/>
+    <circle cx="803" cy="671" r="2.5" fill="#9CA3AF"/>
+
+    <!-- 3D Gas Stove on Counter -->
+    <g id="kitchen-stove">
+      <rect x="676" y="844" width="164" height="36" fill="#242729" stroke="#111" stroke-width="2"/>
+      <polygon points="676,844 692,832 840,832 840,844" fill="#4C5359" stroke="#111" stroke-width="1.8"/>
+      <rect x="698" y="824" width="42" height="9" rx="2" fill="#151718" stroke="#000" stroke-width="1"/>
+      <rect x="772" y="824" width="42" height="9" rx="2" fill="#151718" stroke="#000" stroke-width="1"/>
+      <circle cx="710" cy="865" r="4.5" fill="#D1D5DB" stroke="#111" stroke-width="1.2"/>
+      <circle cx="732" cy="865" r="4.5" fill="#D1D5DB" stroke="#111" stroke-width="1.2"/>
+      <circle cx="782" cy="865" r="4.5" fill="#D1D5DB" stroke="#111" stroke-width="1.2"/>
+      <circle cx="804" cy="865" r="4.5" fill="#D1D5DB" stroke="#111" stroke-width="1.2"/>
+    </g>
+
+    <!-- 3D Kitchen Countertop Slab -->
+    <polygon points="468,880 556,858 842,858 842,882 468,882" fill="#525754" stroke="#141414" stroke-width="2"/>
+    <rect x="468" y="882" width="374" height="30" fill="#323533" stroke="#141414" stroke-width="2.5"/>
+    <rect x="468" y="912" width="374" height="14" fill="#121212" opacity="0.4"/>
+
+    <!-- Lower Cabinets (Dark Left + Red Middle + 2-Drawer Green Right) -->
+    <rect x="468" y="912" width="122" height="178" fill="#463E39" stroke="#1A1A1A" stroke-width="2"/>
+    <rect x="590" y="912" width="105" height="178" fill="#7D201D" stroke="#141414" stroke-width="2.5"/>
+    <rect x="608" y="948" width="7" height="30" rx="2" fill="#1F1F1F"/>
+    <rect x="695" y="912" width="147" height="89" fill="#387A37" stroke="#141414" stroke-width="2.5"/>
+    <rect x="695" y="1001" width="147" height="89" fill="#2D632C" stroke="#141414" stroke-width="2.5"/>
+    <rect x="748" y="946" width="38" height="7" rx="2" fill="#181818"/>
+    <rect x="748" y="1035" width="38" height="7" rx="2" fill="#181818"/>
+    <rect x="468" y="1076" width="374" height="14" fill="#121212" opacity="0.55"/>
+
+    <!-- Kitchen Floor (Light Grey Tiles with 3D Perspective Grout) -->
+    <rect x="468" y="1090" width="374" height="235" fill="#C7CAC2" stroke="#1E1E1E" stroke-width="2"/>
+    <line x1="468" y1="1152" x2="842" y2="1152" stroke="#858880" stroke-width="2"/>
+    <line x1="468" y1="1230" x2="842" y2="1230" stroke="#858880" stroke-width="2"/>
+    <line x1="590" y1="1090" x2="532" y2="1325" stroke="#858880" stroke-width="2"/>
+    <line x1="720" y1="1090" x2="778" y2="1325" stroke="#858880" stroke-width="2"/>
+
+    <!-- Kitchen Archway (Brick/Stone Curve on Top-Left) -->
+    <path d="M468,445 L842,445 L842,482 C700,468 565,540 468,725 Z"
+          fill="#B69974" stroke="#2D2218" stroke-width="3"/>
+    <path d="M468,725 C565,540 700,468 842,482 L842,506 C704,492 574,562 482,742 Z"
+          fill="#7D6548" stroke="#2D2218" stroke-width="2"/>
+
+    <!-- Brass Curtain Rod -->
+    <rect x="468" y="456" width="374" height="10" fill="#B59342" stroke="#3D2F10" stroke-width="1.5"/>
+
+    <!-- Subtle Left-Wall Sunbeam Shadow -->
+    <polygon points="468,445 556,445 685,680 556,1090 468,1090" fill="#1A120B" opacity="0.16"/>
+  </g>
+
+  <!-- Kitchen Wooden Doorframe (3D Inner Jambs) -->
+  <g id="kitchen-doorframe">
+    <polygon points="442,418 468,445 468,1325 442,1325" fill="#632D1C" stroke="#2A120A" stroke-width="2"/>
+    <polygon points="868,418 842,445 842,1325 868,1325" fill="#632D1C" stroke="#2A120A" stroke-width="2"/>
+    <polygon points="442,418 868,418 842,445 468,445" fill="#4A2013" stroke="#2A120A" stroke-width="2"/>
+    <path d="M438,1325 L438,414 L872,414 L872,1325 L864,1325 L864,422 L446,422 L446,1325 Z"
+          fill="#8A422B" stroke="#2A120A" stroke-width="2.5"/>
+  </g>
+
+  <!-- ==================== 3. EXTERIOR WALL & 3D DOORFRAME DEPTH ==================== -->
+  <g id="exterior-wall">
+    <path d="M0,0 L1242,0 L1242,1660 L965,1660 L965,300 L255,300 L255,1660 L0,1660 Z"
+          fill="#F5DA9A" stroke="#1E1B16" stroke-width="3"/>
+    <!-- Warm Directional Wall Highlight (Upper Left) & Shade (Lower Right) -->
+    <polygon points="0,0 520,0 255,300 255,1100 0,1300" fill="#FCEAB8" opacity="0.55"/>
+    <polygon points="965,800 1242,600 1242,1660 965,1660" fill="#DFC180" opacity="0.5"/>
+
+    <!-- Wall Plaster Cracks -->
+    <g stroke="#8C7B5A" stroke-width="2" fill="none" opacity="0.65">
+      <path d="M255,1285 L210,1350 L140,1415 L75,1475 L15,1540"/>
+      <path d="M140,1415 L158,1495 L125,1575 L165,1640"/>
+      <path d="M1242,970 L1185,1030 L1200,1120 L1155,1210 L1195,1310 L1145,1430"/>
+      <path d="M1155,1210 L1095,1265 L1120,1360"/>
+    </g>
+
+    <!-- 3D Recessed Doorframe Jambs -->
+    <polygon points="248,292 270,312 270,1655 248,1660" fill="#3D160C" stroke="#1E0B06" stroke-width="2.5"/>
+    <polygon points="248,292 972,292 950,312 270,312" fill="#2E0F08" stroke="#1E0B06" stroke-width="2.5"/>
+    <polygon points="972,292 950,312 950,1655 972,1660" fill="#4D1C10" stroke="#1E0B06" stroke-width="2.5"/>
+    <path d="M242,1660 L242,286 L978,286 L978,1660 L962,1660 L962,300 L258,300 L258,1660 Z"
+          fill="#632818" stroke="#1E0B06" stroke-width="3"/>
+    <path d="M238,845 C226,845 226,870 238,870 L238,885 C222,885 222,912 238,912 Z"
+          fill="#2B2B2B" stroke="#0D0D0D" stroke-width="2.5"/>
+
+    <!-- 3D Extruded Left Electrical Switchboard -->
+    <g id="switchboard" transform="translate(46, 675)">
+      <rect x="8" y="10" width="128" height="122" rx="10" fill="#5E4D32" opacity="0.35"/>
+      <rect x="4" y="4" width="128" height="122" rx="10" fill="#A8A8A8" stroke="#1E1E1E" stroke-width="2.5"/>
+      <rect x="0" y="0" width="126" height="120" rx="10" fill="#E6E6E6" stroke="#1E1E1E" stroke-width="2.8"/>
+      <rect x="12" y="12" width="102" height="96" rx="6" fill="#F2F2F2" stroke="#666" stroke-width="2"/>
+      <rect x="26" y="24" width="32" height="72" rx="3" fill="#D5D5D5" stroke="#222" stroke-width="2"/>
+      <rect x="33" y="32" width="18" height="52" rx="2" fill="#FFFFFF" stroke="#333" stroke-width="1.5"/>
+      <rect x="68" y="24" width="32" height="72" rx="3" fill="#D5D5D5" stroke="#222" stroke-width="2"/>
+      <rect x="75" y="32" width="18" height="52" rx="2" fill="#FFFFFF" stroke="#333" stroke-width="1.5"/>
+    </g>
+
+    <!-- 3D Framed Picture Above Door -->
+    <g id="top-picture">
+      <rect x="512" y="2" width="225" height="124" rx="4" fill="#5E4D32" opacity="0.32"/>
+      <rect x="505" y="-6" width="225" height="124" rx="4" fill="#D8D4CC" stroke="#222" stroke-width="3"/>
+      <rect x="515" y="4" width="205" height="104" fill="#F4EFE4" stroke="#666" stroke-width="1.5"/>
+      <ellipse cx="575" cy="72" rx="36" ry="20" fill="#E89A65" opacity="0.75"/>
+      <ellipse cx="660" cy="75" rx="32" ry="18" fill="#D96B8A" opacity="0.75"/>
+      <circle cx="575" cy="36" r="18" fill="#F2C879" opacity="0.85"/>
+      <circle cx="660" cy="34" r="16" fill="#C94A38" opacity="0.8"/>
+    </g>
+
+    <!-- 3D Extruded Electric Meter Box & Wires -->
+    <g id="meter-box">
+      <path d="M770,0 C800,55 835,105 905,135" fill="none" stroke="#1C1C1C" stroke-width="6"/>
+      <path d="M782,0 C815,50 850,95 915,125" fill="none" stroke="#333" stroke-width="3"/>
+      <path d="M1070,130 C1070,175 1045,195 960,195 L220,195" fill="none" stroke="#222" stroke-width="4"/>
+      <path d="M1242,205 L1050,205" fill="none" stroke="#222" stroke-width="4"/>
+
+      <rect x="918" y="4" width="232" height="156" rx="22" fill="#4A3D28" opacity="0.35"/>
+      <rect x="912" y="-4" width="232" height="156" rx="22" fill="#434E32" stroke="#181C12" stroke-width="3"/>
+      <rect x="905" y="-10" width="228" height="152" rx="22" fill="#5D6B46" stroke="#181C12" stroke-width="3.2"/>
+      <rect x="926" y="8" width="186" height="114" rx="14" fill="#6F7F55" stroke="#262D1D" stroke-width="2.5"/>
+      <rect x="975" y="42" width="102" height="58" rx="6" fill="#2A3024" stroke="#141711" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- ==================== 4. EXTERIOR PORCH FLOOR & 3D DOORMAT ==================== -->
+  <g id="porch-floor">
+    <rect x="0" y="1660" width="1242" height="548" fill="#E4E8EC" stroke="#1E2022" stroke-width="3"/>
+    <g fill="#9AA3AB" opacity="0.55">
+      <polygon points="75,1720 88,1714 82,1728"/>
+      <polygon points="180,1780 194,1774 188,1788"/>
+      <polygon points="95,1910 110,1904 104,1918"/>
+      <polygon points="240,1980 255,1974 248,1988"/>
+      <polygon points="380,1920 396,1915 390,1928"/>
+      <polygon points="520,1950 535,1944 528,1958"/>
+      <polygon points="680,1910 694,1905 688,1918"/>
+      <polygon points="840,1890 855,1884 848,1898"/>
+      <polygon points="1040,1840 1055,1834 1048,1848"/>
+      <polygon points="1150,1960 1165,1954 1158,1968"/>
+      <polygon points="160,2110 176,2104 168,2118"/>
+      <polygon points="340,2080 356,2074 348,2088"/>
+      <polygon points="540,2130 556,2124 548,2138"/>
+    </g>
+    <rect x="255" y="1660" width="710" height="16" fill="#1A1A1A" opacity="0.28"/>
+
+    <line x1="255" y1="1660" x2="0" y2="2130" stroke="#2D3338" stroke-width="2.5"/>
+    <line x1="965" y1="1660" x2="1242" y2="1880" stroke="#2D3338" stroke-width="2.5"/>
+
+    <polygon points="155,1838 258,1792 308,1878" fill="#3C804A" stroke="#16291A" stroke-width="2.5"/>
+    <polygon points="865,1955 942,2065 1225,2095 995,2168 1030,2208 625,2208 665,2168 408,2130 715,2065"
+             fill="#B83B2A" stroke="#240D09" stroke-width="3"/>
+
+    <!-- 3D Coiled Green Doormat -->
+    <g id="doormat" transform="translate(574, 1775)">
+      <ellipse cx="6" cy="18" rx="320" ry="70" fill="#000" opacity="0.32"/>
+      <path d="M-312,8 C-312,-50 -240,-64 0,-64 C240,-64 312,-50 312,8 C312,66 240,76 0,76 C-240,76 -312,66 -312,8 Z"
+            fill="#112114" stroke="#09120B" stroke-width="3"/>
+      <path d="M-312,0 C-312,-58 -240,-72 0,-72 C240,-72 312,-58 312,0 C312,58 240,68 0,68 C-240,68 -312,58 -312,0 Z"
+            fill="#2B5233" stroke="#0F1F13" stroke-width="3.5"/>
+      <ellipse cx="0" cy="-2" rx="275" ry="52" fill="none" stroke="#17301C" stroke-width="3"/>
+      <ellipse cx="0" cy="-2" rx="235" ry="42" fill="none" stroke="#4D8257" stroke-width="2.5" opacity="0.6"/>
+      <ellipse cx="0" cy="-2" rx="195" ry="34" fill="none" stroke="#17301C" stroke-width="3"/>
+      <ellipse cx="0" cy="-2" rx="150" ry="26" fill="none" stroke="#4D8257" stroke-width="2.5" opacity="0.6"/>
+      <ellipse cx="0" cy="-2" rx="105" ry="18" fill="none" stroke="#17301C" stroke-width="3"/>
+      <ellipse cx="0" cy="-2" rx="58" ry="10" fill="none" stroke="#17301C" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- ==================== 5. 3D MAIN BROWN JAALI DOOR (Swung Open) ==================== -->
+  <g id="main-door">
+    <polygon points="878,1585 1242,1825 1170,1875 840,1625" fill="#1A1410" opacity="0.28"/>
+    <polygon points="862,356 878,348 878,1585 862,1575"
+             fill="#3B1007" stroke="#1C0602" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="878,348 1242,145 1242,1825 878,1585"
+             fill="#5E1D10" stroke="#240A05" stroke-width="4" stroke-linejoin="round"/>
+
+    <polygon points="902,380 1242,205 1242,780 902,805"
+             fill="#2A120A" fill-opacity="0.18" stroke="#240A05" stroke-width="3"/>
+    <g clip-path="url(#upperJaaliClip)" stroke="#5C1C0F" stroke-width="9" stroke-linecap="square">
+      <line x1="880" y1="440" x2="1260" y2="210"/><line x1="880" y1="510" x2="1260" y2="280"/>
+      <line x1="880" y1="580" x2="1260" y2="350"/><line x1="880" y1="650" x2="1260" y2="420"/>
+      <line x1="880" y1="720" x2="1260" y2="490"/><line x1="880" y1="790" x2="1260" y2="560"/>
+      <line x1="940" y1="820" x2="1260" y2="630"/><line x1="1040" y1="820" x2="1260" y2="700"/>
+      <line x1="890" y1="360" x2="1260" y2="620"/><line x1="960" y1="320" x2="1260" y2="530"/>
+      <line x1="1030" y1="280" x2="1260" y2="440"/><line x1="1100" y1="240" x2="1260" y2="350"/>
+      <line x1="890" y1="450" x2="1260" y2="710"/><line x1="890" y1="540" x2="1260" y2="800"/>
+      <line x1="890" y1="630" x2="1170" y2="825"/><line x1="890" y1="720" x2="1050" y2="825"/>
+    </g>
+
+    <polygon points="878,805 1242,780 1242,1075 878,1045"
+             fill="#5E1D10" stroke="#240A05" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="900,825 1228,802 1228,1052 900,1025"
+             fill="none" stroke="#2E0E07" stroke-width="3"/>
+    <polygon points="904,829 1224,806 1224,1048 904,1021"
+             fill="none" stroke="#8C3623" stroke-width="2" opacity="0.5"/>
+
+    <polygon points="902,1055 1242,1085 1242,1755 902,1550"
+             fill="#2A120A" fill-opacity="0.18" stroke="#240A05" stroke-width="3"/>
+    <g clip-path="url(#lowerJaaliClip)" stroke="#5C1C0F" stroke-width="9" stroke-linecap="square">
+      <line x1="880" y1="1120" x2="1260" y2="1360"/><line x1="880" y1="1200" x2="1260" y2="1440"/>
+      <line x1="880" y1="1280" x2="1260" y2="1520"/><line x1="880" y1="1360" x2="1260" y2="1600"/>
+      <line x1="880" y1="1440" x2="1260" y2="1680"/><line x1="880" y1="1520" x2="1260" y2="1760"/>
+      <line x1="940" y1="1040" x2="1260" y2="1260"/><line x1="1040" y1="1050" x2="1260" y2="1190"/>
+      <line x1="890" y1="1160" x2="1190" y2="1040"/><line x1="890" y1="1250" x2="1260" y2="1100"/>
+      <line x1="890" y1="1340" x2="1260" y2="1190"/><line x1="890" y1="1430" x2="1260" y2="1280"/>
+      <line x1="890" y1="1520" x2="1260" y2="1370"/><line x1="940" y1="1590" x2="1260" y2="1460"/>
+      <line x1="1020" y1="1645" x2="1260" y2="1550"/><line x1="1100" y1="1700" x2="1260" y2="1640"/>
+    </g>
+
+    <g id="door-latch" transform="translate(868, 912)">
+      <line x1="0" y1="0" x2="62" y2="-4" stroke="#1E1410" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="8" cy="0" r="6" fill="#4A2C23" stroke="#111" stroke-width="2"/>
+      <circle cx="56" cy="-4" r="6" fill="#4A2C23" stroke="#111" stroke-width="2"/>
+      <path d="M22,4 L36,4 L32,48 L26,48 Z" fill="#5A3328" stroke="#111" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <circle cx="1055" cy="365" r="145" fill="#FFF7D6" opacity="0.18" pointer-events="none"/>
+</svg>

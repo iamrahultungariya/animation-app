@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-12-06T12:47:25.846968+00:00",
+  "model": "harrrshall/hinglish-tts (IndicF5 + IndicXlit)",
+  "characters": [
+    {
+      "id": "aarav",
+      "name": "Aarav Verma",
+      "role": "15–16 yrs | Protagonist — Dry, real, slightly nervous",
+      "variantALabel": "Youthful Dry (Natural)",
+      "variantBLabel": "Slightly Deeper (Reflective)",
+      "lines": [
+        {
+          "index": 1,
+          "text": "School mein sabse mushkil kaam Maths nahi hota... mushkil yeh hota hai ki kisi ko bina dekhe dekhna. Aur usse bhi mushkil—jab subah ka ek moza hi na mile.",
+          "variantA": "/audio/auditions/aarav/variantA/line_01.wav",
+          "variantB": "/audio/auditions/aarav/variantB/line_01.wav"
+        }
+      ]
+    },
+    {
+      "id": "ananya",
+      "name": "Ananya Nair",
+      "role": "15–16 yrs | Pragmatic, soft, genuine small smile",
+      "variantALabel": "Soft & Bright (Teen)",
+      "variantBLabel": "Warm & Grounded",
+      "lines": [
+        {
+          "index": 1,
+          "text": "Yeh lo. Par iska cap nahi hai, chalega?",
+          "variantA": "/audio/auditions/ananya/variantA/line_01.wav",
+          "variantB": "/audio/auditions/ananya/variantB/line_01.wav"
+        }
+      ]
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan Joshi",
+      "role": "15–16 yrs | Best Friend — Loud, fast, teasing backbencher",
+      "variantALabel": "Fast & Energetic (Teasing)",
+      "variantBLabel": "Punchy Backbencher",
+      "lines": [
+        {
+          "index": 1,
+          "text": "Bhai meri nani aayi thi kal... chhod, Mishra Sir aaj attendance ke baad direct board pe jayenge, peeche baithna hai.",
+          "variantA": "/audio/auditions/rohan/variantA/line_01.wav",
+          "variantB": "/audio/auditions/rohan/variantB/line_01.wav"
+        }
+      ]
+    },
+    {
+      "id": "mummy",
+      "name": "Mummy — Sunita Verma",
+      "role": "~42 yrs | Practical, brisk 7:10 AM morning rush",
+      "variantALabel": "Brisk Morning Rush",
+      "variantBLabel": "Firm & Practical",
+      "lines": [
+        {
+          "index": 1,
+          "text": "Aarav! Saath das ho gaye. Bhindi rakhi hai, theek se seedha rakhna bag mein, tel gir jaata hai.",
+          "variantA": "/audio/auditions/mummy/variantA/line_01.wav",
+          "variantB": "/audio/auditions/mummy/variantB/line_01.wav"
+        }
+      ]
+    },
+    {
+      "id": "papa",
+      "name": "Papa — Rajesh Verma",
+      "role": "~45 yrs | Calm, unhurried, newspaper-chai baritone",
+      "variantALabel": "Calm Baritone",
+      "variantBLabel": "Deep & Unhurried",
+      "lines": [
+        {
+          "index": 1,
+          "text": "Cycle ki chain mein tel daal lena, kal shaam ko awaaz kar rahi thi.",
+          "variantA": "/audio/auditions/papa/variantA/line_01.wav",
+          "variantB": "/audio/auditions/papa/variantB/line_01.wav"
+        }
+      ]
+    },
+    {
+      "id": "pt_sir",
+      "name": "PT Sir — Tiwari Ji",
+      "role": "~40 yrs | Booming, strict assembly discipline",
+      "variantALabel": "Strict & Commanding",
+      "variantBLabel": "Heavy Booming",
+      "lines": [
+        {
+          "index": 1,
+          "text": "Oye Verma! Yeh prayer ho rahi hai ya C.I.D. ki duty? Aankh band kar!",
+          "variantA": "/audio/auditions/pt_sir/variantA/line_01.wav",
+          "variantB": "/audio/auditions/pt_sir/variantB/line_01.wav"
+        }
+      ]
+    },
+    {
+      "id": "mishra_sir",
+      "name": "Mishra Sir",
+      "role": "~48 yrs | Maths Teacher — Steady, authoritative classroom voice",
+      "variantALabel": "Steady & Measured",
+      "variantBLabel": "Crisp & Authoritative",
+      "lines": [
+        {
+          "index": 1,
+          "text": "Copy mein likho sab. Yeh theorem board exam mein 4 marks ka aata hai.",
+          "variantA": "/audio/auditions/mishra_sir/variantA/line_01.wav",
+          "variantB": "/audio/auditions/mishra_sir/variantB/line_01.wav"
+        }
+      ]
+    }
+  ]
+}

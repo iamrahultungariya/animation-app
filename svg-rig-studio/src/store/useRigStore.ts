@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { CharacterId, ExpressionId } from '../data/rigContracts';
 
 export type RigStyleId = 'cartoon';
 export type RigViewAngle = 'auto' | 'front' | 'side';
@@ -11,12 +12,22 @@ export interface HeadOffset {
 }
 
 export interface RigState {
+  characterId: CharacterId;
+  expression: ExpressionId;
+  outfit: string;
+  variant: string;
+  talking: boolean;
   viewAngle: RigViewAngle;
   preset: MotionPreset;
   exploded: boolean;
   showPivots: boolean;
   headOffset: HeadOffset;
   visibleParts: Record<RigPartKey, boolean>;
+  setCharacterId: (id: CharacterId) => void;
+  setExpression: (expression: ExpressionId) => void;
+  setOutfit: (outfit: string) => void;
+  setVariant: (variant: string) => void;
+  toggleTalking: () => void;
   setViewAngle: (angle: RigViewAngle) => void;
   setPreset: (preset: MotionPreset) => void;
   toggleExploded: () => void;
@@ -36,12 +47,36 @@ const DEFAULT_PARTS: Record<RigPartKey, boolean> = {
 };
 
 export const useRigStore = create<RigState>((set) => ({
+  characterId: 'boy',
+  expression: 'happy',
+  outfit: 'varsity',
+  variant: 'aarav',
+  talking: false,
   viewAngle: 'auto',
   preset: 'idle',
   exploded: false,
   showPivots: false,
   headOffset: { x: 0, y: 0 },
   visibleParts: { ...DEFAULT_PARTS },
+  setCharacterId: (characterId) =>
+    set({
+      characterId,
+      outfit:
+        characterId === 'mom'
+          ? 'saree_blue'
+          : characterId === 'girl'
+            ? 'casual'
+            : characterId === 'dad'
+              ? 'home_kurta'
+              : characterId === 'teacher'
+                ? 'mishra_sir'
+                : 'varsity',
+      variant: characterId === 'girl' ? 'ananya' : 'aarav',
+    }),
+  setExpression: (expression) => set({ expression }),
+  setOutfit: (outfit) => set({ outfit }),
+  setVariant: (variant) => set({ variant }),
+  toggleTalking: () => set((s) => ({ talking: !s.talking })),
   setViewAngle: (viewAngle) => set({ viewAngle }),
   setPreset: (preset) => set({ preset }),
   toggleExploded: () => set((s) => ({ exploded: !s.exploded })),

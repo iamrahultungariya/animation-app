@@ -13,3 +13,6 @@ out/
 Thumbs.db
 __pycache__/
 *.pyc
+
+svg-rig-studio\out\.bundle
+hinglish-tts/
