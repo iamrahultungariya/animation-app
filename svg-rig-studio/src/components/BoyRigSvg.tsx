@@ -2,7 +2,7 @@ import { useRef, type RefObject } from 'react';
 import { CARTOON_RIG } from '../data/boyRigs';
 import type { BoyOutfitId, BoyVariantId, ExpressionId, VisemeId } from '../data/rigContracts';
 import { useGsapRigMotion } from '../hooks/useGsapRigMotion';
-import { useRigStore } from '../store/useRigStore';
+import { useRigStore, type MotionPreset } from '../store/useRigStore';
 import { FacialExpressions } from './expressions/FacialExpressions';
 import { DetailedHand } from './parts/DetailedHand';
 
@@ -10,6 +10,7 @@ interface BoyRigSvgProps {
   className?: string;
   svgId?: string;
   viewOverride?: 'front' | 'side';
+  pose?: MotionPreset;
   disableStoreMotion?: boolean;
   mood?: 'happy' | 'angry';
   expression?: ExpressionId;
@@ -29,6 +30,7 @@ export function BoyRigSvg({
   className = '',
   svgId = 'rig-svg-cartoon',
   viewOverride,
+  pose,
   disableStoreMotion = false,
   mood = 'happy',
   expression,
@@ -55,6 +57,8 @@ export function BoyRigSvg({
 
   const resolvedView: 'front' | 'side' =
     viewOverride ?? (viewAngle === 'auto' ? (preset === 'walk' ? 'side' : 'front') : viewAngle);
+  const resolvedPose: MotionPreset = pose ?? (disableStoreMotion ? 'static' : preset);
+  const isSeated = resolvedPose === 'sit' && resolvedView === 'front';
   const resolvedExpression: ExpressionId =
     expression ?? (mood === 'angry' ? 'angry' : storeExpression);
   const handPose = resolvedExpression === 'angry' ? 'fist' : 'open';
@@ -64,7 +68,7 @@ export function BoyRigSvg({
   const hairGrad = isRohan ? 'url(#crt-rohan-hair)' : 'url(#crt-hair-grad)';
   const pantsFill = isUniform ? '#1E293B' : 'url(#crt-jeans-grad)';
 
-  useGsapRigMotion(svgRef, resolvedView, disableStoreMotion ? 'static' : preset, exploded, headOffset);
+  useGsapRigMotion(svgRef, resolvedView, resolvedPose, exploded, headOffset);
 
   const vis = (show: boolean) => (show ? 1 : 0.08);
   const pivots = resolvedView === 'side' ? CARTOON_RIG.pivotsSide : CARTOON_RIG.pivotsFront;
@@ -147,11 +151,494 @@ export function BoyRigSvg({
 
       {/* Ground Shadow */}
       <g id="cartoon-layer-shadow">
-        <ellipse cx="180" cy="448" rx="76" ry="11" fill="url(#crt-shadow-grad)" />
+        {isSeated ? (
+          <ellipse cx="188" cy="447" rx="112" ry="13" fill="url(#crt-shadow-grad)" />
+        ) : (
+          <ellipse cx="180" cy="448" rx="76" ry="11" fill="url(#crt-shadow-grad)" />
+        )}
       </g>
 
-      {resolvedView === 'front' ? (
-        <g id="boy-front-rig">
+      {isSeated ? (
+        <g id="boy-front-rig" key="seated">
+          {/* Seated Pelvis & Lower Right Leg (Back Layer) */}
+          <g id="cartoon-part-legs-back" data-part="legsBack" style={{ opacity: vis(visibleParts.legs) }}>
+            {/* Seated Hip/Pelvis Base */}
+            <path
+              d="M150 360 L218 360 Q222 394 206 406 Q184 414 162 404 Q146 394 150 360 Z"
+              fill={pantsFill}
+              stroke={INK}
+              strokeWidth="3.3"
+              strokeLinejoin="round"
+            />
+
+            {/* Viewer's Right Leg (Relaxed Seated Outward) */}
+            <g data-subpart="leg-right">
+              <g data-subpart="thigh-right">
+                <path
+                  d="M178 360 L236 356 Q246 364 240 384 L214 398 L178 402 Z"
+                  fill={pantsFill}
+                  stroke={INK}
+                  strokeWidth="3.3"
+                  strokeLinejoin="round"
+                />
+                <path d="M190 370 L230 367" fill="none" stroke="#1E222A" strokeWidth="2" opacity="0.45" />
+
+                {/* Right Sneaker (Flat on Ground) */}
+                <g data-subpart="shoe-right" transform="translate(35, 4)">
+                  <path
+                    d="M190 408 L228 408 Q250 414 254 427 Q257 442 246 442 L200 442 Q187 442 187 430 Z"
+                    fill={isUniform ? '#1E293B' : 'url(#crt-shoe-far-grad)'}
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M254 432 Q252 419 236 419 Q231 425 231 434 L254 434 Z"
+                    fill={isUniform ? '#0F172A' : '#F8FAFC'}
+                    stroke={INK}
+                    strokeWidth="2.5"
+                  />
+                  <path
+                    d="M218 414 L228 414 M221 420 L231 420 M223 426 L233 426"
+                    stroke={isUniform ? '#64748B' : '#FFFFFF'}
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                  />
+                  {!isUniform && (
+                    <>
+                      <circle cx="203" cy="422" r="5.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.8" />
+                      <circle cx="203" cy="422" r="1.8" fill="#1E3A8A" />
+                    </>
+                  )}
+                  <path
+                    d="M188 433 L254 433 Q255 442 249 442 L189 442 Z"
+                    fill={isUniform ? '#0F172A' : '#F8FAFC'}
+                    stroke={INK}
+                    strokeWidth="2.8"
+                  />
+                </g>
+
+                {/* Right Shin & Cuff (Angled Down-Right into Shoe) */}
+                <g data-subpart="shin-right" transform="translate(16, 14) rotate(-18 208 348)">
+                  <path
+                    d="M189 348 Q208 334 226 348 L229 398 L188 398 Z"
+                    fill={pantsFill}
+                    stroke={INK}
+                    strokeWidth="3.3"
+                    strokeLinejoin="round"
+                  />
+                  {!isUniform && (
+                    <>
+                      <rect x="185" y="391" width="47" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />
+                      <path d="M187 396 L230 396" stroke="#64748B" strokeWidth="1.4" opacity="0.6" />
+                    </>
+                  )}
+                </g>
+              </g>
+            </g>
+          </g>
+
+          {/* Viewer's Right Arm (In front of right thigh, shoulder tucked behind jacket) */}
+          <g id="seated-upper-back" transform="translate(4, 68) rotate(3 180 295)">
+            <g
+              id="cartoon-part-arm-right"
+              data-part="armRight"
+              data-svg-origin="230 206"
+              transform="rotate(-6 230 206)"
+              style={{ opacity: vis(visibleParts.armRight) }}
+            >
+              {isUniform ? (
+                <>
+                  <path
+                    d="M230 194 A13 13 0 0 0 217 206 L226 236 L248 232 L241 200 A13 13 0 0 0 230 194 Z"
+                    fill="#FFFFFF"
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M249 230 L225 234 L227 242 L251 238 Z"
+                    fill="#F8FAFC"
+                    stroke={INK}
+                    strokeWidth="2.8"
+                    strokeLinejoin="round"
+                  />
+                  <g data-subpart="forearm-right" data-svg-origin="244 248" transform="rotate(28 244 248)">
+                    <path
+                      d="M245 239 Q236 239 236 248 L245.5 290 L258.5 289 L251 246 Q250 239 245 239 Z"
+                      fill={skinGrad}
+                      stroke={INK}
+                      strokeWidth="3.1"
+                      strokeLinejoin="round"
+                    />
+                    <g transform="rotate(-10 252 290)">
+                      <DetailedHand
+                        variant="front-right"
+                        cx={252}
+                        cy={291}
+                        skinFill={skinGrad}
+                        inkColor={INK}
+                        pose={handPose}
+                        handSubpart="hand-right"
+                        propSubpart="hand-prop-right"
+                      />
+                    </g>
+                  </g>
+                </>
+              ) : (
+                <>
+                  <path
+                    d="M230 194 A13 13 0 0 0 217 206 L227 238 A12 12 0 0 0 248 235 L241 200 A13 13 0 0 0 230 194 Z"
+                    fill="url(#crt-sleeve-grad)"
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M248 235 L227 238 L231 248 A12 12 0 0 0 254 245 Z"
+                    fill="url(#crt-sleeve-grad)"
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <g data-subpart="forearm-right" data-svg-origin="244 248" transform="rotate(28 244 248)">
+                    <path
+                      d="M244 238 A11.5 11.5 0 0 0 233 248 L240 286 L263 284 L255 247 A11.5 11.5 0 0 0 244 238 Z"
+                      fill="url(#crt-sleeve-grad)"
+                      stroke={INK}
+                      strokeWidth="3.2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M263 279 L240 281 L241 291 L264 289 Z"
+                      fill="url(#crt-trim-grad)"
+                      stroke={INK}
+                      strokeWidth="2.8"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M262 284 L242 286" stroke="#FFFFFF" strokeWidth="2" />
+                    <g transform="rotate(-10 252 290)">
+                      <DetailedHand
+                        variant="front-right"
+                        cx={252}
+                        cy={291}
+                        skinFill={skinGrad}
+                        inkColor={INK}
+                        pose={handPose}
+                        handSubpart="hand-right"
+                        propSubpart="hand-prop-right"
+                      />
+                    </g>
+                  </g>
+                </>
+              )}
+            </g>
+
+            {/* Torso / Body */}
+            <g
+              id="cartoon-part-body"
+              data-part="body"
+              data-svg-origin="180 302"
+              style={{ opacity: vis(visibleParts.body) }}
+            >
+              {isUniform ? (
+                <>
+                  <path
+                    d="M134 192 Q180 186 226 192 L224 280 Q180 285 136 280 Z"
+                    fill="#FFFFFF"
+                    stroke={INK}
+                    strokeWidth="3.3"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M210 194 L225 195 L224 278 L210 278 Z" fill="#CBD5E1" opacity="0.45" />
+                  <path d="M164 190 L180 206 L172 213 L156 195 Z" fill="#F8FAFC" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+                  <path d="M196 190 L180 206 L188 213 L204 195 Z" fill="#F8FAFC" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+                  <path d="M174 205 L186 205 L189 258 L180 272 L171 258 Z" fill="#1E3A8A" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+                  <path d="M173 218 L187 214 M172 232 L188 228 M172 246 L188 242" stroke="#F8FAFC" strokeWidth="2" />
+                  <rect x="193" y="218" width="21" height="22" rx="3" fill="#F8FAFC" stroke={INK} strokeWidth="2.2" />
+                  <path d="M135 278 L225 278 L225 294 L135 294 Z" fill="#1E293B" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+                  <rect x="172" y="279" width="16" height="12" rx="2" fill="#94A3B8" stroke={INK} strokeWidth="2.2" />
+                </>
+              ) : (
+                <>
+                  <path
+                    d="M134 192 Q180 186 226 192 C231 196 234 224 234 286 C234 295 230 299 222 299 L138 299 C130 299 126 295 126 286 C126 224 129 196 134 192 Z"
+                    fill="url(#crt-jacket-grad)"
+                    stroke={INK}
+                    strokeWidth="3.3"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M137 196 L152 196 L149 282 L130 282 Z" fill="#93C5FD" opacity="0.22" />
+                  <path d="M210 194 L226 196 L231 282 L212 282 Z" fill="#1E3A8A" opacity="0.48" />
+                  <path
+                    d="M160 190 L200 190 L194 284 L166 284 Z"
+                    fill="url(#crt-tee-grad)"
+                    stroke={INK}
+                    strokeWidth="2.9"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M164 226 L196 226 L195 238 L165 238 Z" fill="#FFFFFF" opacity="0.92" />
+                  <g>
+                    <circle cx="153" cy="216" r="3.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.9" />
+                    <circle cx="207" cy="216" r="3.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.9" />
+                  </g>
+                  <g>
+                    <circle cx="155" cy="240" r="3.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.9" />
+                    <circle cx="205" cy="240" r="3.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.9" />
+                  </g>
+                  <g>
+                    <circle cx="157" cy="264" r="3.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.9" />
+                    <circle cx="203" cy="264" r="3.2" fill="#F8FAFC" stroke={INK} strokeWidth="1.9" />
+                  </g>
+                  <circle cx="215" cy="215" r="9.5" fill="#1E3A8A" stroke="#F8FAFC" strokeWidth="1.8" />
+                  <polygon
+                    points="215,208 217,212.5 222,213 218.2,216.2 219.4,221 215,218.4 210.6,221 211.8,216.2 208,213 213,212.5"
+                    fill="#FACC15"
+                    stroke={INK}
+                    strokeWidth="1.3"
+                  />
+                  <path
+                    d="M126 284 L234 284 L234 295 C234 298 230 299 222 299 L138 299 C130 299 126 298 126 295 Z"
+                    fill="url(#crt-trim-grad)"
+                    stroke={INK}
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M129 291 L231 291" stroke="#F8FAFC" strokeWidth="2.3" />
+                  <path
+                    d="M150 188 Q180 206 210 188 C214 192 211 202 180 205 C149 202 146 192 150 188 Z"
+                    fill="url(#crt-trim-grad)"
+                    stroke={INK}
+                    strokeWidth="2.9"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M155 194 Q180 203 205 194" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+                </>
+              )}
+            </g>
+          </g>
+
+          {/* Viewer's Left Leg (Raised Knee in Front of Lower Torso) */}
+          <g
+            id="cartoon-part-legs"
+            data-part="legs"
+            data-svg-origin="180 360"
+            style={{ opacity: vis(visibleParts.legs) }}
+          >
+            <g data-subpart="leg-left">
+              <g data-subpart="thigh-left">
+                <path
+                  d="M124 321 Q152 336 178 360 L178 398 Q154 388 138 360 L114 348 Z"
+                  fill={pantsFill}
+                  stroke={INK}
+                  strokeWidth="3.3"
+                  strokeLinejoin="round"
+                />
+                <path d="M132 332 Q152 344 171 364" fill="none" stroke="#64748B" strokeWidth="1.6" opacity="0.45" />
+
+                <g data-subpart="shin-left" transform="translate(-24, 2)">
+                  <path
+                    d="M134 348 Q134 318 152.5 318 Q171 318 171 348 L172 398 L131 398 Z"
+                    fill={pantsFill}
+                    stroke={INK}
+                    strokeWidth="3.3"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M142 334 L141 388" fill="none" stroke="#64748B" strokeWidth="1.6" opacity="0.45" />
+                  {!isUniform && (
+                    <>
+                      <rect x="128" y="391" width="47" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />
+                      <path d="M130 396 L173 396" stroke="#64748B" strokeWidth="1.4" opacity="0.6" />
+                    </>
+                  )}
+                  <path
+                    d="M132 408 L170 408 L173 430 Q173 442 160 442 L114 442 Q103 442 106 427 Q110 414 132 411 Z"
+                    fill={isUniform ? '#1E293B' : 'url(#crt-shoe-grad)'}
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M106 432 Q108 419 124 419 Q129 425 129 434 L106 434 Z"
+                    fill={isUniform ? '#0F172A' : '#FFFFFF'}
+                    stroke={INK}
+                    strokeWidth="2.5"
+                  />
+                  <path
+                    d="M132 414 L142 414 M129 420 L139 420 M127 426 L137 426"
+                    stroke={isUniform ? '#64748B' : '#FFFFFF'}
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                  />
+                  {!isUniform && (
+                    <>
+                      <circle cx="157" cy="422" r="5.2" fill="#FFFFFF" stroke={INK} strokeWidth="1.8" />
+                      <circle cx="157" cy="422" r="1.8" fill="#1E3A8A" />
+                    </>
+                  )}
+                  <path
+                    d="M106 433 L172 433 L171 442 L111 442 Q105 442 106 433 Z"
+                    fill={isUniform ? '#0F172A' : '#FFFFFF'}
+                    stroke={INK}
+                    strokeWidth="2.8"
+                  />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          {/* Viewer's Left Arm (Resting Across Raised Knee) + Head (Top Layer) */}
+          <g id="seated-upper-front" transform="translate(4, 68) rotate(3 180 295)">
+            <g
+              id="cartoon-part-arm-left"
+              data-part="armLeft"
+              data-svg-origin="130 206"
+              transform="rotate(12 130 206)"
+              style={{ opacity: vis(visibleParts.armLeft) }}
+            >
+              {isUniform ? (
+                <>
+                  <path
+                    d="M130 194 A13 13 0 0 1 143 206 L134 236 L112 232 L119 200 A13 13 0 0 1 130 194 Z"
+                    fill="#FFFFFF"
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M111 230 L135 234 L133 242 L109 238 Z"
+                    fill="#F8FAFC"
+                    stroke={INK}
+                    strokeWidth="2.8"
+                    strokeLinejoin="round"
+                  />
+                  <g data-subpart="forearm-left" data-svg-origin="116 248" transform="rotate(-92 116 248)">
+                    <path
+                      d="M115 239 Q124 239 124 248 L114.5 290 L101.5 289 L109 246 Q110 239 115 239 Z"
+                      fill={skinGrad}
+                      stroke={INK}
+                      strokeWidth="3.1"
+                      strokeLinejoin="round"
+                    />
+                    <g transform="rotate(72 108 290)">
+                      <DetailedHand
+                        variant="front-left"
+                        cx={108}
+                        cy={291}
+                        skinFill={skinGrad}
+                        inkColor={INK}
+                        pose={handPose}
+                        handSubpart="hand-left"
+                        propSubpart="hand-prop-left"
+                      />
+                    </g>
+                  </g>
+                </>
+              ) : (
+                <>
+                  <path
+                    d="M130 194 A13 13 0 0 1 143 206 L133 238 A12 12 0 0 1 112 235 L119 200 A13 13 0 0 1 130 194 Z"
+                    fill="url(#crt-sleeve-grad)"
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M112 235 L133 238 L129 248 A12 12 0 0 1 106 245 Z"
+                    fill="url(#crt-sleeve-grad)"
+                    stroke={INK}
+                    strokeWidth="3.2"
+                    strokeLinejoin="round"
+                  />
+                  <g data-subpart="forearm-left" data-svg-origin="116 248" transform="rotate(-92 116 248)">
+                    <path
+                      d="M116 238 A11.5 11.5 0 0 1 127 248 L120 286 L97 284 L105 247 A11.5 11.5 0 0 1 116 238 Z"
+                      fill="url(#crt-sleeve-grad)"
+                      stroke={INK}
+                      strokeWidth="3.2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M97 279 L120 281 L119 291 L96 289 Z"
+                      fill="url(#crt-trim-grad)"
+                      stroke={INK}
+                      strokeWidth="2.8"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M98 284 L118 286" stroke="#FFFFFF" strokeWidth="2" />
+                    <g transform="rotate(72 108 290)">
+                      <DetailedHand
+                        variant="front-left"
+                        cx={108}
+                        cy={291}
+                        skinFill={skinGrad}
+                        inkColor={INK}
+                        pose={handPose}
+                        handSubpart="hand-left"
+                        propSubpart="hand-prop-left"
+                      />
+                    </g>
+                  </g>
+                </>
+              )}
+            </g>
+
+            {/* Head (Gently Leveled) */}
+            <g
+              id="cartoon-part-head"
+              data-part="head"
+              data-svg-origin="180 192"
+              transform="rotate(-2 180 192)"
+              style={{ opacity: vis(visibleParts.head) }}
+            >
+              <rect x="171" y="168" width="18" height="26" rx="8" fill={skinGrad} stroke={INK} strokeWidth="3" />
+              <path d="M172 173 Q180 181 188 173" fill="#D49166" opacity="0.55" />
+
+              <circle cx="130" cy="126" r="8" fill={skinGrad} stroke={INK} strokeWidth="2.8" />
+              <path d="M128 122 Q125 126 128 130" fill="none" stroke="#C6875E" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="230" cy="126" r="8" fill={skinGrad} stroke={INK} strokeWidth="2.8" />
+              <path d="M232 122 Q235 126 232 130" fill="none" stroke="#C6875E" strokeWidth="1.8" strokeLinecap="round" />
+
+              <path
+                d="M132 114 Q132 68 180 68 Q228 68 228 114 Q227 146 210 160 Q194 172 180 173 Q166 172 150 160 Q133 146 132 114 Z"
+                fill={skinGrad}
+                stroke={INK}
+                strokeWidth="3.3"
+                strokeLinejoin="round"
+              />
+              <path d="M134 106 Q158 98 182 95 Q206 100 226 107 L226 92 L134 92 Z" fill="#C6865C" opacity="0.24" />
+              <ellipse cx="147" cy="138" rx="7" ry="3.5" fill="#E08E6D" opacity="0.22" />
+              <ellipse cx="213" cy="138" rx="7" ry="3.5" fill="#E08E6D" opacity="0.22" />
+
+              <path
+                d="M127 123 C121 96 126 68 144 53 C158 41 180 37 204 42 C216 44 226 52 232 64 C237 76 238 96 233 123 C229 107 224 96 218 90 C212 98 205 103 197 104 C194 94 188 89 180 88 C170 98 159 103 148 102 C143 96 140 94 136 96 C132 103 129 113 127 123 Z"
+                fill={hairGrad}
+                stroke={INK}
+                strokeWidth="3.2"
+                strokeLinejoin="round"
+              />
+              <path d="M150 60 Q176 47 210 56" fill="none" stroke="#64748B" strokeWidth="3.4" strokeLinecap="round" opacity="0.78" />
+              <path d="M164 68 Q186 60 206 67" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+              <path d="M158 84 Q174 78 188 84" fill="none" stroke="#0F172A" strokeWidth="2.1" strokeLinecap="round" opacity="0.55" />
+
+              <path d="M178 134 Q180 139 183 135" fill="none" stroke={INK} strokeWidth="2.1" strokeLinecap="round" />
+
+              <FacialExpressions
+                view="front"
+                expression={resolvedExpression}
+                viseme={viseme}
+                blink={blink}
+                eyeY={122}
+                mouthY={151}
+                irisColor="#2D1B12"
+                inkColor={INK}
+                eyelashes={false}
+              />
+            </g>
+          </g>
+        </g>
+      ) : resolvedView === 'front' ? (
+        <g id="boy-front-rig" key="standing">
           {/* LEGS (Wide-Leg Cuffed Jeans + Chunky Red & White Sneakers) */}
           <g id="cartoon-part-legs" data-part="legs" style={{ opacity: vis(visibleParts.legs) }}>
             <g data-subpart="leg-left">

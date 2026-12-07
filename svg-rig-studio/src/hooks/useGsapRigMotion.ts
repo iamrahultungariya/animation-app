@@ -336,6 +336,31 @@ export function useGsapRigMotion(
 
       if (preset === 'static') return;
 
+      if (preset === 'sit') {
+        gsap.to(body, {
+          scaleY: 1.018,
+          svgOrigin: '180 302',
+          duration: 1.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+        gsap.fromTo(
+          head,
+          { rotation: -2, y: baseHeadY, svgOrigin: headPivot },
+          {
+            rotation: -0.5,
+            y: baseHeadY - 1.5,
+            svgOrigin: headPivot,
+            duration: 1.6,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          }
+        );
+        return;
+      }
+
       if (preset === 'idle') {
         gsap.to(body, {
           scaleY: 1.022,

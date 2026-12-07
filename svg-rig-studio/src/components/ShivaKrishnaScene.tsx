@@ -1,7 +1,11 @@
 import { interpolate, spring, useVideoConfig } from 'remotion';
-import type { ShivaKrishnaChunkData } from '../data/shivaKrishnaChunks';
+import {
+  SHIVA_KRISHNA_SCENE_GRAPH,
+  type ShivaKrishnaChunkData,
+} from '../data/shivaKrishnaChunks';
 import { KRISHNA_RIG_SVG, SHIVA_RIG_SVG } from '../data/shivaKrishnaRigs';
 import type { VisemeId } from '../data/rigContracts';
+import { resolveWorldTransforms } from '../engine';
 import { BoyRigSvg } from './BoyRigSvg';
 
 interface ShivaKrishnaSceneProps {
@@ -36,6 +40,11 @@ export function ShivaKrishnaScene({
 
   const breathY = Math.sin(globalFrame * 0.07) * 1.4;
   const cloudDrift = interpolate(globalFrame, [0, 570], [0, 95]);
+
+  const resolvedEntities = resolveWorldTransforms(SHIVA_KRISHNA_SCENE_GRAPH);
+  const shivaResolved = resolvedEntities.shiva;
+  const krishnaResolved = resolvedEntities.krishna;
+  const boyResolved = resolvedEntities.boy;
 
   const ctaStart = chunk.ctaStartFrame;
   const inCta = ctaStart !== null && clampedFrame >= ctaStart;
@@ -73,11 +82,6 @@ export function ShivaKrishnaScene({
         #krishna-rig-host[data-blink="true"] #rig-eye-right,
         #krishna-rig-host[data-blink="true"] #rig-eye-left {
           transform: scaleY(0.08);
-        }
-        #boy-sitting-host #cartoon-part-legs,
-        #boy-sitting-host #cartoon-part-arm-left,
-        #boy-sitting-host #cartoon-part-arm-right {
-          display: none;
         }
       `}</style>
 
@@ -183,8 +187,8 @@ export function ShivaKrishnaScene({
           />
 
           {/* Ground Contact Shadows on the Mountains under Shiva & Krishna */}
-          <ellipse cx="290" cy="1195" rx="205" ry="30" fill="#1F291E" opacity="0.36" />
-          <ellipse cx="790" cy="1148" rx="175" ry="28" fill="#1F291E" opacity="0.36" />
+          <ellipse cx={shivaResolved.worldX} cy={shivaResolved.worldY} rx="205" ry="30" fill="#1F291E" opacity="0.36" />
+          <ellipse cx={krishnaResolved.worldX} cy={krishnaResolved.worldY} rx="175" ry="28" fill="#1F291E" opacity="0.36" />
 
           {/* Lower Grass Meadow */}
           <path d="M 0 1255 Q 540 1215 1080 1255 L 1080 1920 L 0 1920 Z" fill="url(#morning-meadow)" />
@@ -197,10 +201,10 @@ export function ShivaKrishnaScene({
           data-blink={shivaBlink ? 'true' : 'false'}
           style={{
             position: 'absolute',
-            left: -15,
-            top: 455 + breathY,
-            width: 580,
-            height: 770,
+            left: shivaResolved.placement.svgX,
+            top: shivaResolved.placement.svgY + breathY,
+            width: shivaResolved.placement.bounds.width,
+            height: shivaResolved.placement.bounds.height,
           }}
           dangerouslySetInnerHTML={{ __html: SHIVA_RIG_SVG }}
         />
@@ -211,10 +215,10 @@ export function ShivaKrishnaScene({
           data-blink={krishnaBlink ? 'true' : 'false'}
           style={{
             position: 'absolute',
-            right: 10,
-            top: 535 + breathY * 0.9,
-            width: 530,
-            height: 636,
+            left: krishnaResolved.placement.svgX,
+            top: krishnaResolved.placement.svgY + breathY * 0.9,
+            width: krishnaResolved.placement.bounds.width,
+            height: krishnaResolved.placement.bounds.height,
           }}
           dangerouslySetInnerHTML={{ __html: KRISHNA_RIG_SVG }}
         />
@@ -226,106 +230,58 @@ export function ShivaKrishnaScene({
           viewBox="0 0 1080 1920"
           style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
         >
-          {/* Boulder Ground Shadow */}
-          <ellipse cx="540" cy="1515" rx="285" ry="42" fill="#1E3A12" opacity="0.36" />
-          {/* Main Boulder */}
-          <path
-            d="M 275 1475 C 250 1345 295 1175 415 1125 C 515 1085 645 1095 735 1165 C 815 1230 835 1370 795 1485 C 675 1515 405 1515 275 1475 Z"
-            fill="url(#boulder-grad)"
-            stroke="#1C1514"
-            strokeWidth="4.5"
-            strokeLinejoin="round"
-          />
-          {/* Boulder Top Highlight & Rock Facets */}
-          <path
-            d="M 355 1190 C 435 1125 580 1120 680 1170 C 605 1155 470 1165 375 1220 Z"
-            fill="#D6D3D1"
-            opacity="0.35"
-          />
-          <path
-            d="M 325 1340 Q 375 1315 415 1345"
-            fill="none"
-            stroke="#44403C"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            opacity="0.6"
-          />
-          <path
-            d="M 695 1280 Q 735 1300 755 1340"
-            fill="none"
-            stroke="#44403C"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            opacity="0.6"
-          />
+          {/* Boulder & Ground Shadow (shifted closer to Shiva & Krishna) */}
+          <g transform="translate(0, -95)">
+            <ellipse cx="540" cy="1515" rx="285" ry="42" fill="#1E3A12" opacity="0.36" />
+            {/* Main Boulder */}
+            <path
+              d="M 275 1475 C 250 1345 295 1175 415 1125 C 515 1085 645 1095 735 1165 C 815 1230 835 1370 795 1485 C 675 1515 405 1515 275 1475 Z"
+              fill="url(#boulder-grad)"
+              stroke="#1C1514"
+              strokeWidth="4.5"
+              strokeLinejoin="round"
+            />
+            {/* Boulder Top Highlight & Rock Facets */}
+            <path
+              d="M 355 1190 C 435 1125 580 1120 680 1170 C 605 1155 470 1165 375 1220 Z"
+              fill="#D6D3D1"
+              opacity="0.35"
+            />
+            <path
+              d="M 325 1340 Q 375 1315 415 1345"
+              fill="none"
+              stroke="#44403C"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              opacity="0.6"
+            />
+            <path
+              d="M 695 1280 Q 735 1300 755 1340"
+              fill="none"
+              stroke="#44403C"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              opacity="0.6"
+            />
+          </g>
           {/* Boy Ground Shadow in front of Boulder */}
-          <ellipse cx="540" cy="1755" rx="215" ry="34" fill="#1E3A12" opacity="0.38" />
+          <ellipse cx={boyResolved.worldX} cy={boyResolved.worldY} rx="215" ry="34" fill="#1E3A12" opacity="0.38" />
         </svg>
 
-        {/* Boy (Center Foreground, Seated Comfortably Leaning Against Stone) */}
+        {/* Boy (Center Foreground, Seated Comfortably via BoyRigSvg pose="sit") */}
         <div
           id="boy-sitting-host"
           style={{
             position: 'absolute',
-            left: '50%',
-            top: 1175,
-            width: 540,
-            height: 650,
-            transform: 'translateX(-50%)',
+            left: boyResolved.placement.svgX,
+            top: boyResolved.placement.svgY,
+            width: boyResolved.placement.bounds.width,
+            height: boyResolved.placement.bounds.height,
           }}
         >
-          {/* Professional Seated Jeans + Sneakers (behind Torso) */}
-          <svg
-            viewBox="-35 -25 430 520"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible' }}
-          >
-            <defs>
-              <linearGradient id="sit-denim-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#2E4A6F" />
-                <stop offset="100%" stopColor="#1D3350" />
-              </linearGradient>
-              <linearGradient id="sit-denim-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3B5E8C" />
-                <stop offset="100%" stopColor="#264366" />
-              </linearGradient>
-              <linearGradient id="sit-sleeve" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#2B67D9" />
-                <stop offset="100%" stopColor="#1A459C" />
-              </linearGradient>
-            </defs>
-
-            <g stroke="#1C1514" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
-              {/* Left Leg (extended comfortably forward-left on grass) */}
-              <path
-                d="M 148 310 C 118 328 96 364 114 396 C 126 418 164 422 204 416 L 208 380 C 178 382 152 376 146 362 C 154 348 168 338 182 332 Z"
-                fill="url(#sit-denim-dark)"
-              />
-              {/* Left Sneaker */}
-              <path
-                d="M 192 378 C 216 376 232 390 232 412 C 232 426 210 432 184 428 C 172 426 170 404 192 378 Z"
-                fill="#DC2626"
-              />
-              <path d="M 182 424 L 230 424" stroke="#FFFFFF" strokeWidth="4.5" />
-
-              {/* Right Leg (knee bent up naturally) */}
-              <path
-                d="M 186 312 C 228 294 274 306 280 344 L 278 424 L 238 424 L 236 356 C 218 352 198 346 180 338 Z"
-                fill="url(#sit-denim-light)"
-              />
-              {/* Denim Cuff */}
-              <rect x="235" y="410" width="46" height="14" rx="4" fill="#60A5FA" />
-              {/* Right Sneaker */}
-              <path
-                d="M 234 424 L 294 424 C 306 424 312 436 306 448 L 232 448 Z"
-                fill="#DC2626"
-              />
-              <path d="M 233 444 L 306 444" stroke="#FFFFFF" strokeWidth="4.5" />
-            </g>
-          </svg>
-
-          {/* Boy Head + Torso from BoyRigSvg */}
           <BoyRigSvg
             viewOverride="front"
+            pose="sit"
             disableStoreMotion
             outfit="varsity"
             variant="aarav"
@@ -334,47 +290,6 @@ export function ShivaKrishnaScene({
             blink={boyBlink}
             className="w-full h-full relative"
           />
-
-          {/* Relaxed Bent Varsity Arms & Hands (foreground layer) */}
-          <svg
-            viewBox="-35 -25 430 520"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              overflow: 'visible',
-              pointerEvents: 'none',
-            }}
-          >
-            <g stroke="#1C1514" strokeWidth="3.2" strokeLinejoin="round" strokeLinecap="round">
-              {/* Viewer's Left Arm (resting on stone/lap) */}
-              <path
-                d="M 134 202 C 110 226 98 262 108 294 C 114 312 130 326 148 332 L 160 310 C 146 304 136 294 132 280 C 128 262 136 238 148 218 Z"
-                fill="url(#sit-sleeve)"
-              />
-              {/* Left Sleeve White Cuff */}
-              <path d="M 144 312 L 158 306 L 164 318 L 150 324 Z" fill="#F8FAFC" />
-              {/* Left Hand */}
-              <path
-                d="M 150 318 C 166 318 176 326 174 338 C 172 348 156 350 144 344 C 138 338 140 324 150 318 Z"
-                fill="#E0A982"
-              />
-
-              {/* Viewer's Right Arm (resting comfortably on raised knee) */}
-              <path
-                d="M 226 202 C 250 224 264 258 260 288 C 258 304 248 316 234 322 L 224 302 C 234 296 240 286 240 274 C 240 256 228 236 212 218 Z"
-                fill="url(#sit-sleeve)"
-              />
-              {/* Right Sleeve White Cuff */}
-              <path d="M 222 304 L 236 298 L 240 312 L 226 318 Z" fill="#F8FAFC" />
-              {/* Right Hand resting on knee */}
-              <path
-                d="M 226 308 C 210 308 202 318 204 330 C 206 340 222 342 234 336 C 240 330 238 314 226 308 Z"
-                fill="#E0A982"
-              />
-            </g>
-          </svg>
         </div>
       </div>
 

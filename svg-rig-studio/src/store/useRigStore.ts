@@ -3,7 +3,7 @@ import type { CharacterId, ExpressionId } from '../data/rigContracts';
 
 export type RigStyleId = 'cartoon';
 export type RigViewAngle = 'auto' | 'front' | 'side';
-export type MotionPreset = 'static' | 'idle' | 'wave' | 'walk';
+export type MotionPreset = 'static' | 'idle' | 'wave' | 'walk' | 'sit';
 export type RigPartKey = 'head' | 'body' | 'armLeft' | 'armRight' | 'legs';
 
 export interface HeadOffset {

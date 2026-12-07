@@ -1,3 +1,10 @@
+import {
+  buildInitialStateFromFinal,
+  getGroundYAt,
+  type ChunkStateContract,
+  type EntitySnapshot,
+  type SceneGraph,
+} from '../engine';
 import type { VisemeId } from './rigContracts';
 
 export interface ShivaKrishnaChunkData {
@@ -673,3 +680,135 @@ export const CHUNK_02: ShivaKrishnaChunkData = {
     }
   }
 };
+
+export const SHIVA_KRISHNA_ENV_ID = 'shiva_krishna_realm' as const;
+
+export const SHIVA_KRISHNA_SCENE_GRAPH: SceneGraph = {
+  id: 'shiva_krishna_short_02',
+  environmentId: SHIVA_KRISHNA_ENV_ID,
+  camera: { x: 0, y: 0, zoom: 1 },
+  entities: [
+    {
+      id: 'shiva',
+      assetId: 'shiva',
+      layer: 'midground',
+      transform: {
+        x: 275,
+        y: getGroundYAt(SHIVA_KRISHNA_ENV_ID, 275, 'left_mountain'),
+        scale: 580 / 600,
+        rotation: 0,
+        zoneId: 'left_mountain',
+      },
+      state: {
+        facing: 'front',
+        pose: 'serene_sit',
+        expression: 'calm',
+        action: 'sit',
+      },
+    },
+    {
+      id: 'krishna',
+      assetId: 'krishna',
+      layer: 'midground',
+      transform: {
+        x: 805,
+        y: getGroundYAt(SHIVA_KRISHNA_ENV_ID, 805, 'right_mountain'),
+        scale: 530 / 600,
+        rotation: 0,
+        zoneId: 'right_mountain',
+      },
+      state: {
+        facing: 'front',
+        pose: 'serene_sit',
+        expression: 'calm',
+        action: 'sit',
+      },
+    },
+    {
+      id: 'boy',
+      assetId: 'boy',
+      layer: 'foreground',
+      transform: {
+        x: 540,
+        y: getGroundYAt(SHIVA_KRISHNA_ENV_ID, 540, 'stage'),
+        scale: 680 / 430,
+        rotation: 0,
+        zoneId: 'stage',
+      },
+      state: {
+        facing: 'front',
+        pose: 'sit',
+        expression: 'worried',
+        action: 'sit',
+      },
+    },
+  ],
+};
+
+const CHUNK_01_SNAPSHOTS: Record<string, EntitySnapshot> = {
+  shiva: {
+    entityId: 'shiva',
+    assetId: 'shiva',
+    environmentId: SHIVA_KRISHNA_ENV_ID,
+    zoneId: 'left_mountain',
+    x: 275,
+    y: getGroundYAt(SHIVA_KRISHNA_ENV_ID, 275, 'left_mountain'),
+    scale: 580 / 600,
+    facing: 'front',
+    pose: 'serene_sit',
+    action: 'sit',
+  },
+  krishna: {
+    entityId: 'krishna',
+    assetId: 'krishna',
+    environmentId: SHIVA_KRISHNA_ENV_ID,
+    zoneId: 'right_mountain',
+    x: 805,
+    y: getGroundYAt(SHIVA_KRISHNA_ENV_ID, 805, 'right_mountain'),
+    scale: 530 / 600,
+    facing: 'front',
+    pose: 'serene_sit',
+    action: 'sit',
+  },
+  boy: {
+    entityId: 'boy',
+    assetId: 'boy',
+    environmentId: SHIVA_KRISHNA_ENV_ID,
+    zoneId: 'stage',
+    x: 540,
+    y: getGroundYAt(SHIVA_KRISHNA_ENV_ID, 540, 'stage'),
+    scale: 680 / 430,
+    facing: 'front',
+    pose: 'sit',
+    action: 'talk',
+  },
+};
+
+const CHUNK_01_FINAL_STATE = buildInitialStateFromFinal(CHUNK_01_SNAPSHOTS);
+
+export const SHIVA_KRISHNA_CHUNKS: ChunkStateContract[] = [
+  {
+    chunkId: CHUNK_01.chunkId,
+    sequenceIndex: 0,
+    startFrame: 0,
+    endFrame: CHUNK_01.durationFrames,
+    fps: CHUNK_01.fps,
+    environmentId: SHIVA_KRISHNA_ENV_ID,
+    transitionFromPrev: 'cut',
+    initialState: CHUNK_01_SNAPSHOTS,
+    finalState: CHUNK_01_FINAL_STATE,
+    scene: SHIVA_KRISHNA_SCENE_GRAPH,
+  },
+  {
+    chunkId: CHUNK_02.chunkId,
+    sequenceIndex: 1,
+    startFrame: CHUNK_01.durationFrames,
+    endFrame: CHUNK_01.durationFrames + CHUNK_02.durationFrames,
+    fps: CHUNK_02.fps,
+    environmentId: SHIVA_KRISHNA_ENV_ID,
+    transitionFromPrev: 'continuous',
+    initialState: buildInitialStateFromFinal(CHUNK_01_FINAL_STATE),
+    finalState: buildInitialStateFromFinal(CHUNK_01_FINAL_STATE),
+    scene: SHIVA_KRISHNA_SCENE_GRAPH,
+  },
+];

@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "validate": "node scripts/validate_engine.mjs",
     "remotion:studio": "npx remotion studio src/remotion/index.ts",
     "render": "powershell -ExecutionPolicy Bypass -File scripts/render_chunks.ps1"
   },
@@ -22,6 +23,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.548",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

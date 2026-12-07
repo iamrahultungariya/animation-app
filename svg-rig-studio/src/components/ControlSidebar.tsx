@@ -38,6 +38,7 @@ const PRESETS: { id: MotionPreset; label: string }[] = [
   { id: 'idle', label: 'Idle' },
   { id: 'wave', label: 'Wave' },
   { id: 'walk', label: 'Walk' },
+  { id: 'sit', label: 'Sit' },
 ];
 
 const PARTS: { key: RigPartKey; label: string; idSuffix: string }[] = [

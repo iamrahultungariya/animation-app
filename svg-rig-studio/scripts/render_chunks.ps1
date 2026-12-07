@@ -2,11 +2,20 @@ param(
   [string]$CompositionId = "ShortsVideo",
   [int]$ChunkSize = 95,
   [int]$TotalFrames = 0,
-  [string]$OutputFile = "out\final.mp4"
+  [string]$OutputFile = "out\final.mp4",
+  [switch]$SkipValidate
 )
 
 $ErrorActionPreference = "Stop"
 $Entry = "src/remotion/index.ts"
+
+if (-not $SkipValidate) {
+  Write-Host "Running pre-render engine validation..."
+  npm run validate
+  if ($LASTEXITCODE -ne 0) {
+    throw "Pre-render validation failed with exit code $LASTEXITCODE. Fix reported errors before rendering."
+  }
+}
 
 if ($TotalFrames -le 0) {
   $compText = (npx remotion compositions $Entry 2>&1) | Out-String
