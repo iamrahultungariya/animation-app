@@ -26,18 +26,40 @@ export function RoomBedroom({
   const sideWallFill = isNight ? '#0F172A' : isEvening ? '#FCD34D' : '#FDE68A';
   const floorFill = isNight ? '#0F172A' : '#E2E8F0';
   const windowSky = isNight ? '#0F172A' : isEvening ? '#FDBA74' : '#BAE6FD';
+  const sheetPivotAngle = sheetLift * 0.135;
+  const sheetLiftRatio = Math.min(1, Math.max(0, sheetLift / 45));
 
   return (
     <svg viewBox="0 0 1920 1080" className="h-full w-full select-none" role="img" aria-label="Aarav Bedroom">
-      {/* Back Wall & Ceiling Cornice */}
+      <defs>
+        <linearGradient id="bedroom-wall-depth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#0F172A" stopOpacity="0.10" />
+          <stop offset="55%" stopColor="#0F172A" stopOpacity="0" />
+          <stop offset="100%" stopColor="#0F172A" stopOpacity="0.16" />
+        </linearGradient>
+        <linearGradient id="bedroom-floor-depth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#0F172A" stopOpacity="0.20" />
+          <stop offset="45%" stopColor="#0F172A" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#0F172A" stopOpacity="0.18" />
+        </linearGradient>
+        <linearGradient id="bedroom-sunbeam" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#FEF08A" stopOpacity="0.03" />
+        </linearGradient>
+      </defs>
+
+      {/* Back Wall & Ceiling Cornice (Far Distance) */}
       <rect x="0" y="0" width="1920" height="760" fill={wallFill} />
+      <rect x="0" y="0" width="1920" height="760" fill="url(#bedroom-wall-depth)" />
       <rect x="0" y="0" width="1920" height="24" fill={sideWallFill} stroke={INK} strokeWidth="3.5" />
 
-      {/* Left 2.5D Return Wall */}
+      {/* Left 2.5D Return Wall + Corner Ambient Occlusion */}
       <polygon points="0,0 115,36 115,744 0,810" fill={sideWallFill} stroke={INK} strokeWidth="4" />
+      <rect x="115" y="24" width="28" height="720" fill="#0F172A" opacity="0.08" />
 
-      {/* Floor + Perspective Tile Lines + Wooden Baseboard */}
+      {/* Floor + Perspective Tile Lines + Depth Gradient + Wooden Baseboard */}
       <polygon points="115,744 1920,744 1920,1080 0,1080 0,810" fill={floorFill} stroke={INK} strokeWidth="4" />
+      <polygon points="115,744 1920,744 1920,1080 0,1080 0,810" fill="url(#bedroom-floor-depth)" />
       <rect x="115" y="726" width="1805" height="22" fill="#92400E" stroke={INK} strokeWidth="3.5" />
       {[360, 720, 1080, 1440, 1800].map((fx) => (
         <line key={fx} x1={fx} y1="748" x2={fx - 130} y2="1080" stroke="#94A3B8" strokeWidth="2.5" opacity="0.5" />
@@ -67,7 +89,12 @@ export function RoomBedroom({
         <line x1="1286" y1="300" x2="1694" y2="300" stroke={INK} strokeWidth="3.5" />
         <rect x="1252" y="472" width="476" height="22" rx="5" fill="#B45309" stroke={INK} strokeWidth="4" />
         {!isNight && (
-          <polygon points="1286,482 1694,482 1320,1080 740,1080" fill="#FEF08A" opacity="0.18" />
+          <g>
+            <polygon points="1286,482 1694,482 1320,1080 740,1080" fill="url(#bedroom-sunbeam)" />
+            <circle cx="1360" cy="610" r="3" fill="#FEF9C3" opacity="0.55" />
+            <circle cx="1220" cy="690" r="2.2" fill="#FEF9C3" opacity="0.45" />
+            <circle cx="1140" cy="760" r="2.8" fill="#FEF9C3" opacity="0.4" />
+          </g>
         )}
       </g>
 
@@ -165,8 +192,15 @@ export function RoomBedroom({
         <rect x="1254" y="544" width="146" height="54" rx="18" fill="#CBD5E1" />
         <rect x="1246" y="534" width="148" height="54" rx="18" fill="#FFFFFF" stroke={INK} strokeWidth="3.8" />
 
-        {/* Movable Crumpled Bezier Bedsheet */}
-        <g transform={`translate(0, ${-sheetLift})`}>
+        {/* Under-Sheet Reveal Shadow (appears as corner lifts) */}
+        <path
+          d="M782 606 L1200 606 L1200 662 L782 662 Z"
+          fill="#0F172A"
+          opacity={(0.08 + sheetLiftRatio * 0.24).toFixed(2)}
+        />
+
+        {/* Movable Crumpled Bezier Bedsheet (hinged at right mattress edge 1210,585 — never floats in air) */}
+        <g transform={`rotate(${sheetPivotAngle.toFixed(2)} 1210 585)`}>
           <path
             d="M785 585 C885 552 1085 560 1210 585 C1222 630 1228 675 1222 715 C1065 730 885 725 780 706 Z"
             fill="#3B82F6"
@@ -188,7 +222,7 @@ export function RoomBedroom({
         </g>
 
         {showMissingSock && (
-          <path d="M825 742 L857 742 L869 764 L829 764 Z" fill="#1E293B" stroke={INK} strokeWidth="3" />
+          <path d="M845 648 L875 648 L887 670 L849 670 Z" fill="#1E293B" stroke={INK} strokeWidth="3" />
         )}
       </g>
 
@@ -210,6 +244,14 @@ export function RoomBedroom({
       </g>
 
       {children}
+
+      {/* Near-Distance Foreground Depth Framing (Doorframe Edge + Soft Floor Vignette) */}
+      <g pointerEvents="none">
+        <rect x="0" y="0" width="38" height="1080" fill="#451A03" opacity="0.88" />
+        <rect x="38" y="0" width="14" height="1080" fill="#0F172A" opacity="0.22" />
+        <polygon points="1790,1080 1920,910 1920,1080" fill="#0F172A" opacity="0.22" />
+        <rect x="0" y="1020" width="1920" height="60" fill="#0F172A" opacity="0.14" />
+      </g>
     </svg>
   );
 }

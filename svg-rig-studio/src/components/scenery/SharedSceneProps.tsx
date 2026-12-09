@@ -153,12 +153,14 @@ export function BackgroundStudentLayer({
   scale = 1,
   variant = 'boy_spiky',
   pose = 'namaste',
+  view = 'front',
 }: {
   x?: number;
   y?: number;
   scale?: number;
   variant?: BackgroundStudentVariant;
   pose?: 'stand' | 'namaste';
+  view?: 'front' | 'back';
 }) {
   const isGirl = variant === 'girl_braids' || variant === 'girl_ponytail';
   const skin =
@@ -198,7 +200,7 @@ export function BackgroundStudentLayer({
         </g>
       )}
 
-      {/* White Shirt + Navy/Amber Tie */}
+      {/* White Shirt (+ Navy/Amber Tie in Front View) */}
       <path
         d="M34 94 Q60 88 86 94 L90 148 L30 148 Z"
         fill="#F8FAFC"
@@ -206,8 +208,12 @@ export function BackgroundStudentLayer({
         strokeWidth="3"
         strokeLinejoin="round"
       />
-      <polygon points="56,96 64,96 66,134 60,142 54,134" fill="#1E3A8A" stroke={INK} strokeWidth="2" />
-      <line x1="56" y1="112" x2="64" y2="108" stroke="#F59E0B" strokeWidth="2.5" />
+      {view === 'front' && (
+        <>
+          <polygon points="56,96 64,96 66,134 60,142 54,134" fill="#1E3A8A" stroke={INK} strokeWidth="2" />
+          <line x1="56" y1="112" x2="64" y2="108" stroke="#F59E0B" strokeWidth="2.5" />
+        </>
+      )}
 
       {/* Arms */}
       {pose === 'namaste' ? (
@@ -216,7 +222,9 @@ export function BackgroundStudentLayer({
           <path d="M34 98 Q22 122 48 124" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
           <path d="M86 98 Q98 122 72 124" fill="none" stroke="#F8FAFC" strokeWidth="11" strokeLinecap="round" />
           <path d="M86 98 Q98 122 72 124" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
-          <path d="M52 108 Q60 98 68 108 L64 128 L56 128 Z" fill={skin} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+          {view === 'front' && (
+            <path d="M52 108 Q60 98 68 108 L64 128 L56 128 Z" fill={skin} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+          )}
         </g>
       ) : (
         <g>
@@ -246,46 +254,65 @@ export function BackgroundStudentLayer({
         </g>
       )}
 
-      <ellipse cx="60" cy="54" rx="28" ry="29" fill={skin} stroke={INK} strokeWidth="3" />
-      {/* Facial Expression (Calm Neutral / Closed Eyes for Prayer) */}
-      {pose === 'namaste' ? (
-        <g stroke={INK} strokeWidth="2.4" strokeLinecap="round" fill="none">
-          <path d="M44 54 Q49 58 54 54" />
-          <path d="M66 54 Q71 58 76 54" />
-        </g>
-      ) : (
+      {view === 'back' ? (
+        /* Back of Head (facing away toward assembly stage) */
         <g>
-          <circle cx="49" cy="53" r="3.2" fill={INK} />
-          <circle cx="71" cy="53" r="3.2" fill={INK} />
+          <ellipse cx="60" cy="54" rx="28" ry="29" fill={hair} stroke={INK} strokeWidth="3" />
+          <path d="M40 72 Q60 80 80 72" fill="none" stroke={INK} strokeWidth="2.2" opacity="0.45" />
+          {variant === 'boy_spiky' && (
+            <path d="M36 32 L46 16 L58 24 L70 15 L82 32" fill={hair} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+          )}
+          {variant === 'girl_ponytail' && (
+            <g>
+              <circle cx="60" cy="48" r="6" fill="#F8FAFC" stroke={INK} strokeWidth="2" />
+              <path d="M54 52 Q60 88 56 106 Q60 110 64 106 Q60 88 66 52 Z" fill={hair} stroke={INK} strokeWidth="2.4" />
+            </g>
+          )}
         </g>
-      )}
-      <path d="M55 66 Q60 70 65 66" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
-
-      {/* Hair Crown */}
-      {variant === 'boy_spiky' ? (
-        <path
-          d="M32 48 Q30 22 46 24 L54 14 L64 24 L76 16 L80 28 Q90 32 88 48 Q74 34 60 36 Q46 34 32 48 Z"
-          fill={hair}
-          stroke={INK}
-          strokeWidth="2.8"
-          strokeLinejoin="round"
-        />
-      ) : variant === 'boy_parted' ? (
-        <path
-          d="M32 50 Q32 22 60 22 Q88 22 88 50 Q72 34 48 38 Q38 42 32 50 Z"
-          fill={hair}
-          stroke={INK}
-          strokeWidth="2.8"
-          strokeLinejoin="round"
-        />
       ) : (
-        <path
-          d="M32 50 Q32 22 60 22 Q88 22 88 50 Q74 34 60 38 Q46 34 32 50 Z"
-          fill={hair}
-          stroke={INK}
-          strokeWidth="2.8"
-          strokeLinejoin="round"
-        />
+        <>
+          <ellipse cx="60" cy="54" rx="28" ry="29" fill={skin} stroke={INK} strokeWidth="3" />
+          {/* Facial Expression (Calm Neutral / Closed Eyes for Prayer) */}
+          {pose === 'namaste' ? (
+            <g stroke={INK} strokeWidth="2.4" strokeLinecap="round" fill="none">
+              <path d="M44 54 Q49 58 54 54" />
+              <path d="M66 54 Q71 58 76 54" />
+            </g>
+          ) : (
+            <g>
+              <circle cx="49" cy="53" r="3.2" fill={INK} />
+              <circle cx="71" cy="53" r="3.2" fill={INK} />
+            </g>
+          )}
+          <path d="M55 66 Q60 70 65 66" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+
+          {/* Hair Crown */}
+          {variant === 'boy_spiky' ? (
+            <path
+              d="M32 48 Q30 22 46 24 L54 14 L64 24 L76 16 L80 28 Q90 32 88 48 Q74 34 60 36 Q46 34 32 48 Z"
+              fill={hair}
+              stroke={INK}
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+          ) : variant === 'boy_parted' ? (
+            <path
+              d="M32 50 Q32 22 60 22 Q88 22 88 50 Q72 34 48 38 Q38 42 32 50 Z"
+              fill={hair}
+              stroke={INK}
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+          ) : (
+            <path
+              d="M32 50 Q32 22 60 22 Q88 22 88 50 Q74 34 60 38 Q46 34 32 50 Z"
+              fill={hair}
+              stroke={INK}
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+          )}
+        </>
       )}
     </g>
   );

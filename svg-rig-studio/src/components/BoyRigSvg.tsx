@@ -16,11 +16,16 @@ interface BoyRigSvgProps {
   expression?: ExpressionId;
   viseme?: VisemeId;
   blink?: boolean;
+  peekRightEye?: boolean;
   outfit?: BoyOutfitId;
   variant?: BoyVariantId;
   missingRightSock?: boolean;
   namaste?: boolean;
   withBackpackStraps?: boolean;
+  /** Frame-driven walk cycle phase in radians (used in side view) */
+  walkPhase?: number;
+  /** Optional near-arm shoulder rotation override in side view (e.g. reaching bedsheet) */
+  sideArmRightDeg?: number;
   externalRef?: RefObject<SVGSVGElement | null>;
 }
 
@@ -36,11 +41,14 @@ export function BoyRigSvg({
   expression,
   viseme = 'rest',
   blink = false,
+  peekRightEye = false,
   outfit = 'varsity',
   variant = 'aarav',
   missingRightSock = false,
   namaste = false,
   withBackpackStraps = false,
+  walkPhase,
+  sideArmRightDeg,
   externalRef,
 }: BoyRigSvgProps) {
   const internalRef = useRef<SVGSVGElement | null>(null);
@@ -628,6 +636,7 @@ export function BoyRigSvg({
                 expression={resolvedExpression}
                 viseme={viseme}
                 blink={blink}
+                peekRightEye={peekRightEye}
                 eyeY={122}
                 mouthY={151}
                 irisColor="#2D1B12"
@@ -769,7 +778,7 @@ export function BoyRigSvg({
           </g>
 
           {/* LEFT ARM */}
-          <g id="cartoon-part-arm-left" data-part="armLeft" style={{ opacity: vis(visibleParts.armLeft) }} transform={namaste ? 'rotate(-36 130 206)' : undefined}>
+          <g id="cartoon-part-arm-left" data-part="armLeft" style={{ opacity: vis(visibleParts.armLeft) }} transform={namaste ? 'rotate(18 130 206)' : undefined}>
             {isUniform ? (
               <>
                 <path
@@ -787,7 +796,7 @@ export function BoyRigSvg({
                   strokeWidth="2.8"
                   strokeLinejoin="round"
                 />
-                <g data-subpart="forearm-left" transform={namaste ? 'rotate(-85 116 248)' : undefined}>
+                <g data-subpart="forearm-left" transform={namaste ? 'rotate(-108 116 248)' : undefined} style={{ opacity: namaste ? 0 : 1 }}>
                   {/* Natural tapered bare forearm matching wrist ball (cx=108, r=6.8) */}
                   <path
                     d="M115 239 Q124 239 124 248 L114.5 290 L101.5 289 L109 246 Q110 239 115 239 Z"
@@ -825,7 +834,7 @@ export function BoyRigSvg({
                   strokeWidth="3.2"
                   strokeLinejoin="round"
                 />
-                <g data-subpart="forearm-left" transform={namaste ? 'rotate(-85 116 248)' : undefined}>
+                <g data-subpart="forearm-left" transform={namaste ? 'rotate(-108 116 248)' : undefined} style={{ opacity: namaste ? 0 : 1 }}>
                   <path
                     d="M116 238 A11.5 11.5 0 0 1 127 248 L120 286 L97 284 L105 247 A11.5 11.5 0 0 1 116 238 Z"
                     fill="url(#crt-sleeve-grad)"
@@ -851,7 +860,7 @@ export function BoyRigSvg({
           </g>
 
           {/* RIGHT ARM */}
-          <g id="cartoon-part-arm-right" data-part="armRight" style={{ opacity: vis(visibleParts.armRight) }} transform={namaste ? 'rotate(36 230 206)' : undefined}>
+          <g id="cartoon-part-arm-right" data-part="armRight" style={{ opacity: vis(visibleParts.armRight) }} transform={namaste ? 'rotate(-18 230 206)' : undefined}>
             {isUniform ? (
               <>
                 <path
@@ -869,7 +878,7 @@ export function BoyRigSvg({
                   strokeWidth="2.8"
                   strokeLinejoin="round"
                 />
-                <g data-subpart="forearm-right" transform={namaste ? 'rotate(85 244 248)' : undefined}>
+                <g data-subpart="forearm-right" transform={namaste ? 'rotate(108 244 248)' : undefined} style={{ opacity: namaste ? 0 : 1 }}>
                   {/* Natural tapered bare forearm matching wrist ball (cx=252, r=6.8) */}
                   <path
                     d="M245 239 Q236 239 236 248 L245.5 290 L258.5 289 L251 246 Q250 239 245 239 Z"
@@ -907,7 +916,7 @@ export function BoyRigSvg({
                   strokeWidth="3.2"
                   strokeLinejoin="round"
                 />
-                <g data-subpart="forearm-right" transform={namaste ? 'rotate(85 244 248)' : undefined}>
+                <g data-subpart="forearm-right" transform={namaste ? 'rotate(108 244 248)' : undefined} style={{ opacity: namaste ? 0 : 1 }}>
                   <path
                     d="M244 238 A11.5 11.5 0 0 0 233 248 L240 286 L263 284 L255 247 A11.5 11.5 0 0 0 244 238 Z"
                     fill="url(#crt-sleeve-grad)"
@@ -1008,6 +1017,16 @@ export function BoyRigSvg({
             )}
           </g>
 
+          {/* Front-of-Chest Namaste Forearms & Folded Hands */}
+          {namaste && (
+            <g data-subpart="namaste-hands">
+              <path d="M118 238 Q138 258 171 246 L173 233 Q146 242 130 228 Z" fill={isUniform ? skinGrad : 'url(#crt-sleeve-grad)'} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+              <path d="M242 238 Q222 258 189 246 L187 233 Q214 242 230 228 Z" fill={isUniform ? skinGrad : 'url(#crt-sleeve-grad)'} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+              <path d="M170 222 Q180 208 190 222 L187 250 L173 250 Z" fill={skinGrad} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+              <line x1="180" y1="216" x2="180" y2="248" stroke={INK} strokeWidth="2.1" strokeLinecap="round" />
+            </g>
+          )}
+
           {/* CUTE ROUNDED HEAD (Matching Girl & Mom Style) */}
           <g id="cartoon-part-head" data-part="head" style={{ opacity: vis(visibleParts.head) }}>
             <rect x="171" y="168" width="18" height="26" rx="8" fill={skinGrad} stroke={INK} strokeWidth="3" />
@@ -1054,6 +1073,7 @@ export function BoyRigSvg({
               expression={resolvedExpression}
               viseme={viseme}
               blink={blink}
+              peekRightEye={peekRightEye}
               eyeY={122}
               mouthY={151}
               irisColor="#2D1B12"
@@ -1065,7 +1085,12 @@ export function BoyRigSvg({
       ) : (
         <g id="boy-side-rig">
           {/* Far Arm */}
-          <g id="cartoon-part-arm-left" data-part="armLeft" style={{ opacity: vis(visibleParts.armLeft) }}>
+          <g
+            id="cartoon-part-arm-left"
+            data-part="armLeft"
+            style={{ opacity: vis(visibleParts.armLeft) }}
+            transform={walkPhase !== undefined ? `rotate(${(-Math.sin(walkPhase) * 24).toFixed(2)} 180 206)` : undefined}
+          >
             <path
               d={isUniform ? 'M180 196 A12.5 12.5 0 0 1 192.5 208 L191 236 L168 236 L167.5 208 A12.5 12.5 0 0 1 180 196 Z' : 'M180 196 A12.5 12.5 0 0 1 192.5 208 L190.5 250 A11.5 11.5 0 0 1 167.5 250 L167.5 208 A12.5 12.5 0 0 1 180 196 Z'}
               fill={isUniform ? '#F1F5F9' : '#CBD5E1'}
@@ -1097,7 +1122,10 @@ export function BoyRigSvg({
 
           {/* Side Legs (Uniform Trousers or Wide Cuffed Jeans) */}
           <g id="cartoon-part-legs" data-part="legs" style={{ opacity: vis(visibleParts.legs) }}>
-            <g data-subpart="leg-left">
+            <g
+              data-subpart="leg-left"
+              transform={walkPhase !== undefined ? `rotate(${(Math.sin(walkPhase) * 25).toFixed(2)} 179 286)` : undefined}
+            >
               <path d="M164 284 L160 398 L195 398 L194 284 Z" fill={isUniform ? '#0F172A' : '#222730'} stroke={INK} strokeWidth="3.2" strokeLinejoin="round" />
               {!isUniform && <rect x="157" y="391" width="40" height="17" rx="4.5" fill="#343A46" stroke={INK} strokeWidth="2.8" />}
               {isUniform ? (
@@ -1127,10 +1155,24 @@ export function BoyRigSvg({
               )}
             </g>
 
-            <g data-subpart="leg-right">
+            <g
+              data-subpart="leg-right"
+              transform={walkPhase !== undefined ? `rotate(${(-Math.sin(walkPhase) * 25).toFixed(2)} 179 286)` : undefined}
+            >
               <path d="M162 284 L157 398 L199 398 L196 284 Z" fill={isUniform ? '#1E293B' : 'url(#crt-jeans-grad)'} stroke={INK} strokeWidth="3.3" strokeLinejoin="round" />
               {!isUniform && <rect x="154" y="391" width="46" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />}
-              {isUniform ? (
+              {missingRightSock ? (
+                <>
+                  <rect x="163" y="398" width="28" height="18" fill={skinGrad} stroke={INK} strokeWidth="2.6" />
+                  <path
+                    d="M160 414 L196 414 Q224 422 228 434 Q228 442 214 442 L159 442 Z"
+                    fill={skinGrad}
+                    stroke={INK}
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                  />
+                </>
+              ) : isUniform ? (
                 <>
                   <rect x="163" y="398" width="30" height="12" fill="#0F172A" stroke={INK} strokeWidth="2.4" />
                   <path
@@ -1194,7 +1236,18 @@ export function BoyRigSvg({
           </g>
 
           {/* Near Arm */}
-          <g id="cartoon-part-arm-right" data-part="armRight" style={{ opacity: vis(visibleParts.armRight) }}>
+          <g
+            id="cartoon-part-arm-right"
+            data-part="armRight"
+            style={{ opacity: vis(visibleParts.armRight) }}
+            transform={
+              sideArmRightDeg !== undefined
+                ? `rotate(${sideArmRightDeg} 180 206)`
+                : walkPhase !== undefined
+                  ? `rotate(${(Math.sin(walkPhase) * 24).toFixed(2)} 180 206)`
+                  : undefined
+            }
+          >
             <path
               d={isUniform ? 'M180 196 A12.5 12.5 0 0 1 192.5 208 L191 236 L168 236 L167.5 208 A12.5 12.5 0 0 1 180 196 Z' : 'M180 196 A12.5 12.5 0 0 1 192.5 208 L190.5 250 A11.5 11.5 0 0 1 167.5 250 L167.5 208 A12.5 12.5 0 0 1 180 196 Z'}
               fill={isUniform ? '#FFFFFF' : 'url(#crt-sleeve-grad)'}
@@ -1256,6 +1309,7 @@ export function BoyRigSvg({
               expression={resolvedExpression}
               viseme={viseme}
               blink={blink}
+              peekRightEye={peekRightEye}
               eyeY={122}
               mouthY={151}
               irisColor="#2D1B12"

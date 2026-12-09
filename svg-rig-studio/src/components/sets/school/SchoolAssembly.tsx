@@ -15,6 +15,10 @@ const INK = '#1C1514';
 export interface SchoolAssemblyProps {
   lighting?: 'day' | 'evening';
   swayDeg?: number;
+  /** Student facing direction: 'back' faces the stage (default), 'front' faces camera */
+  studentView?: 'front' | 'back';
+  /** Optional slot keys like 'L-2-2' or 'R-1-1' to omit so hero characters can stand in line */
+  hiddenSlots?: string[];
   children?: ReactNode;
 }
 
@@ -30,7 +34,13 @@ const ASSEMBLY_VARIANTS: BackgroundStudentVariant[] = [
  * Raised stage + podium + mic + Indian flagpole, painted perspective chalk assembly lines,
  * and 3 receding rows of 4-variant uniform students in namaste prayer pose (center aisle clear).
  */
-export function SchoolAssembly({ lighting = 'day', swayDeg = 0, children }: SchoolAssemblyProps) {
+export function SchoolAssembly({
+  lighting = 'day',
+  swayDeg = 0,
+  studentView = 'back',
+  hiddenSlots = [],
+  children,
+}: SchoolAssemblyProps) {
   const rows = [
     { y: 495, scale: 0.56, leftStart: 425, rightStart: 1185, gap: 68 },
     { y: 555, scale: 0.72, leftStart: 365, rightStart: 1215, gap: 88 },
@@ -115,30 +125,36 @@ export function SchoolAssembly({ lighting = 'day', swayDeg = 0, children }: Scho
         <g key={row.y}>
           {/* Left Student Columns */}
           {[0, 1, 2, 3].map((col) => {
+            const slotKey = `L-${rIdx}-${col}`;
+            if (hiddenSlots.includes(slotKey)) return null;
             const variant = ASSEMBLY_VARIANTS[(col + rIdx) % ASSEMBLY_VARIANTS.length];
             return (
-              <g key={`L-${rIdx}-${col}`}>
+              <g key={slotKey}>
                 <BackgroundStudentLayer
                   x={row.leftStart + col * row.gap}
                   y={row.y}
                   scale={row.scale}
                   variant={variant}
                   pose="namaste"
+                  view={studentView}
                 />
               </g>
             );
           })}
           {/* Right Student Columns */}
           {[0, 1, 2, 3].map((col) => {
+            const slotKey = `R-${rIdx}-${col}`;
+            if (hiddenSlots.includes(slotKey)) return null;
             const variant = ASSEMBLY_VARIANTS[(col + rIdx + 2) % ASSEMBLY_VARIANTS.length];
             return (
-              <g key={`R-${rIdx}-${col}`}>
+              <g key={slotKey}>
                 <BackgroundStudentLayer
                   x={row.rightStart + col * row.gap}
                   y={row.y}
                   scale={row.scale}
                   variant={variant}
                   pose="namaste"
+                  view={studentView}
                 />
               </g>
             );

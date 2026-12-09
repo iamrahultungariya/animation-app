@@ -4,6 +4,8 @@ export interface FacialExpressionsProps {
   expression?: ExpressionId;
   viseme?: VisemeId;
   blink?: boolean;
+  /** Keep character's right eye ~25% cracked open while blinking (assembly peek) */
+  peekRightEye?: boolean;
   view?: 'front' | 'side';
   /** Center X of the face (default 180 in 430x520 rig space) */
   cx?: number;
@@ -31,6 +33,7 @@ export function FacialExpressions({
   expression = 'neutral',
   viseme = 'rest',
   blink = false,
+  peekRightEye = false,
   view = 'front',
   cx = 180,
   eyeY = 124,
@@ -134,13 +137,29 @@ export function FacialExpressions({
       {/* Eyes */}
       {blink ? (
         <g>
-          <path
-            d={`M${leftEyeX - 10} ${eyeY + 1} Q${leftEyeX} ${eyeY + 7} ${leftEyeX + 10} ${eyeY + 1}`}
-            fill="none"
-            stroke={inkColor}
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
+          {peekRightEye ? (
+            <g>
+              {/* Character's right eye (viewer's left) cracked ~25% open */}
+              <ellipse cx={leftEyeX} cy={eyeY + 1} rx="10.5" ry="2.8" fill="#FFFFFF" stroke={inkColor} strokeWidth="2.1" />
+              <ellipse cx={leftEyeX + 1.5} cy={eyeY + 1} rx="3.4" ry="2.4" fill={irisColor} />
+              <circle cx={leftEyeX + 1.5} cy={eyeY + 1} r="1.3" fill="#140B07" />
+              <path
+                d={`M${leftEyeX - 11} ${eyeY - 1} Q${leftEyeX} ${eyeY - 3.2} ${leftEyeX + 11} ${eyeY - 1}`}
+                fill="none"
+                stroke={inkColor}
+                strokeWidth="3.0"
+                strokeLinecap="round"
+              />
+            </g>
+          ) : (
+            <path
+              d={`M${leftEyeX - 10} ${eyeY + 1} Q${leftEyeX} ${eyeY + 7} ${leftEyeX + 10} ${eyeY + 1}`}
+              fill="none"
+              stroke={inkColor}
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+          )}
           <path
             d={`M${rightEyeX - 10} ${eyeY + 1} Q${rightEyeX} ${eyeY + 7} ${rightEyeX + 10} ${eyeY + 1}`}
             fill="none"

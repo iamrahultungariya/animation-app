@@ -2,11 +2,15 @@ import { useState } from 'react';
 import { ControlSidebar } from './components/ControlSidebar';
 import { EnvironmentStage } from './components/EnvironmentStage';
 import { RigStage } from './components/RigStage';
+import { SantaChaseShortsPlayer } from './components/SantaChaseShortsPlayer';
 import { ShortsPlayer } from './components/ShortsPlayer';
 import { VoiceAuditionStage } from './components/VoiceAuditionStage';
+import { Chunk01Scene } from './trailer/chunk-01/Chunk01Scene';
+import { TrailerChunkPlayer } from './trailer/shared/TrailerChunkPlayer';
+import { CHUNK_DURATION_FRAMES, TRAILER_FPS } from './trailer/shared/trailer.constants';
 
 export default function App() {
-  const [tab, setTab] = useState<'shorts' | 'rig' | 'env' | 'auditions'>('auditions');
+  const [tab, setTab] = useState<'short04' | 'trailer' | 'shorts' | 'rig' | 'env' | 'auditions'>('short04');
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -21,6 +25,26 @@ export default function App() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setTab('short04')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                tab === 'short04'
+                  ? 'bg-red-600 text-white shadow-xs'
+                  : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Short 04 (Santa 15s)
+            </button>
+            <button
+              onClick={() => setTab('trailer')}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                tab === 'trailer'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'border border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Trailer Chunk 01 (10s)
+            </button>
             <button
               onClick={() => setTab('shorts')}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
@@ -65,7 +89,20 @@ export default function App() {
         </div>
       </header>
 
-      {tab === 'shorts' ? (
+      {tab === 'short04' ? (
+        <main className="mx-auto flex max-w-5xl flex-col items-center px-4 py-6 sm:px-6">
+          <SantaChaseShortsPlayer />
+        </main>
+      ) : tab === 'trailer' ? (
+        <main className="mx-auto flex max-w-6xl flex-col items-center px-4 py-6 sm:px-6">
+          <TrailerChunkPlayer
+            title="First Crush — Season 1 Trailer · Chunk 01 (0:00 – 0:10)"
+            durationFrames={CHUNK_DURATION_FRAMES}
+            fps={TRAILER_FPS}
+            SceneComponent={Chunk01Scene}
+          />
+        </main>
+      ) : tab === 'shorts' ? (
         <main className="mx-auto flex max-w-5xl flex-col items-center px-4 py-6 sm:px-6">
           <ShortsPlayer />
         </main>

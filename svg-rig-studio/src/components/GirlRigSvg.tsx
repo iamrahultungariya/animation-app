@@ -9,6 +9,10 @@ import { DetailedHand } from './parts/DetailedHand';
 export interface GirlRigSvgProps extends BaseCharacterRigProps {
   outfit?: GirlOutfitId;
   variant?: GirlVariantId;
+  /** Optional right-arm shoulder angle (front view, e.g. -125 to adjust hair ribbon) */
+  armRightDeg?: number;
+  /** Optional right forearm elbow angle (front view) */
+  forearmRightDeg?: number;
 }
 
 const INK = '#1C1514';
@@ -23,6 +27,8 @@ export function GirlRigSvg({
   blink = false,
   outfit = 'casual',
   variant = 'ananya',
+  armRightDeg = 0,
+  forearmRightDeg = 0,
   externalRef,
 }: GirlRigSvgProps) {
   const internalRef = useRef<SVGSVGElement | null>(null);
@@ -356,21 +362,37 @@ export function GirlRigSvg({
         </g>
       ) : resolvedView === 'back' ? (
         <g id="girl-back-rig">
-          {/* Back Wide-Leg Cargo Pants */}
+          {/* Back Legs / Uniform Pinafore Skirt */}
           <g data-part="legs" style={{ opacity: vis(visibleParts.legs) }}>
-            <path d="M140 276 L131 398 L173 398 L178 276 Z" fill={pantsFill} stroke={INK} strokeWidth="3.3" />
-            <path d="M182 276 L187 398 L229 398 L220 276 Z" fill={pantsFill} stroke={INK} strokeWidth="3.3" />
-            {/* Back Pockets */}
-            <path d="M147 290 L170 290 L168 312 L158 316 L149 312 Z" fill="#2A303B" stroke={INK} strokeWidth="2.4" />
-            <path d="M190 290 L213 290 L211 312 L202 316 L192 312 Z" fill="#2A303B" stroke={INK} strokeWidth="2.4" />
-            {/* Folded Cuffs */}
-            <rect x="128" y="391" width="48" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />
-            <rect x="184" y="391" width="48" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />
-            {/* Pink Sneakers */}
-            <rect x="132" y="408" width="40" height="32" rx="9" fill="url(#girl-shoe-grad)" stroke={INK} strokeWidth="3" />
-            <rect x="132" y="432" width="40" height="10" rx="4" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
-            <rect x="188" y="408" width="40" height="32" rx="9" fill="url(#girl-shoe-grad)" stroke={INK} strokeWidth="3" />
-            <rect x="188" y="432" width="40" height="10" rx="4" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+            {isUniform ? (
+              <>
+                <rect x="143" y="346" width="22" height="62" fill="url(#girl-skin-grad)" stroke={INK} strokeWidth="2.8" />
+                <rect x="195" y="346" width="22" height="62" fill="url(#girl-skin-grad)" stroke={INK} strokeWidth="2.8" />
+                <rect x="143" y="388" width="22" height="20" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+                <rect x="195" y="388" width="22" height="20" fill="#FFFFFF" stroke={INK} strokeWidth="2.5" />
+                <path d="M138 276 L222 276 L235 352 Q180 362 125 352 Z" fill="#1E3A8A" stroke={INK} strokeWidth="3.3" strokeLinejoin="round" />
+                <rect x="132" y="408" width="40" height="32" rx="9" fill="#1E293B" stroke={INK} strokeWidth="3" />
+                <rect x="132" y="432" width="40" height="10" rx="4" fill="#0F172A" stroke={INK} strokeWidth="2.6" />
+                <rect x="188" y="408" width="40" height="32" rx="9" fill="#1E293B" stroke={INK} strokeWidth="3" />
+                <rect x="188" y="432" width="40" height="10" rx="4" fill="#0F172A" stroke={INK} strokeWidth="2.6" />
+              </>
+            ) : (
+              <>
+                <path d="M140 276 L131 398 L173 398 L178 276 Z" fill={pantsFill} stroke={INK} strokeWidth="3.3" />
+                <path d="M182 276 L187 398 L229 398 L220 276 Z" fill={pantsFill} stroke={INK} strokeWidth="3.3" />
+                {/* Back Pockets */}
+                <path d="M147 290 L170 290 L168 312 L158 316 L149 312 Z" fill="#2A303B" stroke={INK} strokeWidth="2.4" />
+                <path d="M190 290 L213 290 L211 312 L202 316 L192 312 Z" fill="#2A303B" stroke={INK} strokeWidth="2.4" />
+                {/* Folded Cuffs */}
+                <rect x="128" y="391" width="48" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />
+                <rect x="184" y="391" width="48" height="17" rx="4.5" fill="#464D5B" stroke={INK} strokeWidth="3" />
+                {/* Pink Sneakers */}
+                <rect x="132" y="408" width="40" height="32" rx="9" fill="url(#girl-shoe-grad)" stroke={INK} strokeWidth="3" />
+                <rect x="132" y="432" width="40" height="10" rx="4" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+                <rect x="188" y="408" width="40" height="32" rx="9" fill="url(#girl-shoe-grad)" stroke={INK} strokeWidth="3" />
+                <rect x="188" y="432" width="40" height="10" rx="4" fill="#FFFFFF" stroke={INK} strokeWidth="2.6" />
+              </>
+            )}
           </g>
 
           {/* Back Arms */}
@@ -688,7 +710,11 @@ export function GirlRigSvg({
           </g>
 
           {/* Right Arm (3/4 Puffed Pink Sleeve + Bare Forearm + Pink Wristwatch + Detailed Hand) */}
-          <g data-part="armRight" style={{ opacity: vis(visibleParts.armRight) }}>
+          <g
+            data-part="armRight"
+            style={{ opacity: vis(visibleParts.armRight) }}
+            transform={armRightDeg ? `rotate(${armRightDeg} 224 204)` : undefined}
+          >
             <path
               d="M224 196 A12 12 0 0 0 212 208 L223 248 Q235 253 246 246 L236 204 A12 12 0 0 0 224 196 Z"
               fill={topFill}
@@ -697,7 +723,10 @@ export function GirlRigSvg({
               strokeLinejoin="round"
             />
             <path d="M245 242 Q235 249 224 244" fill="none" stroke={INK} strokeWidth="2.2" />
-            <g data-subpart="forearm-right">
+            <g
+              data-subpart="forearm-right"
+              transform={forearmRightDeg ? `rotate(${forearmRightDeg} 233 248)` : undefined}
+            >
               <path
                 d="M236 247 L247 288 L237 291 L226 249 Z"
                 fill="url(#girl-skin-grad)"

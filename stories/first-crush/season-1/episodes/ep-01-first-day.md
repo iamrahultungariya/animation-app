@@ -8,30 +8,12 @@
 
 ---
 
-## Cold Open / Starting Hook (0:00 – 0:20)
-
-**Shot 1 — Close-Up (School Assembly Ground, `day` lighting):**
-- Tight frame on **Aarav's** face, hands folded in prayer (`namaste`), eyes shut. Ambient morning prayer murmur.
-- Aarav's *right eye* cracks open 10% between his thumbs.
-
-**Shot 2 — Quick POV Cut:**
-- Three rows diagonally ahead, **Ananya** stands in the girls' line, eyes closed, adjusting her ribbon with one hand.
-
-**Shot 3 — Snap Close-Up:**
-- **SFX:** Sharp **WHISTLE (`PEEEEP!`)**!
-- **PT Sir (Off-screen):** *"Oye Verma! Yeh prayer ho rahi hai ya C.I.D. ki duty? Aankh band kar!"*
-- Aarav instantly snaps his eye shut.
-- **Aarav (VO, dry & real):**
-  > *"School mein sabse mushkil kaam Maths nahi hota... mushkil yeh hota hai ki kisi ko bina dekhe dekhna. Aur usse bhi mushkil—jab subah ka ek moza hi na mile."*
-
----
-
-## Scene 1: Morning Ghar Ka Scene (0:20 – 0:55)
+## Scene 1: Morning Ghar Ka Scene (0:00 – 0:35)
 
 **Locations:** `Room_Bedroom` -> `Room_Kitchen` -> `Room_Living` -> `Room_EntryHall` (`day` lighting preset)
 
 ### Beat 1.1: `Room_Bedroom` (7:08 AM)
-- **Camera:** Medium wide. Aarav in uniform, hopping on one foot with ONE black sock on, lifting the bedsheet.
+- **Camera:** Medium wide with layered foreground/background depth. Aarav in uniform, hopping/walking with ONE black sock on, reaches out to grab the bedsheet corner and lifts it.
 - **Aarav:** *"Yaar abhi yahin toh rakha tha..."*
 - **SFX:** Pressure cooker whistle from the kitchen (`SHHHHHH!`).
 
@@ -48,6 +30,24 @@
 - **Mummy (off-screen):** *"Paani ki bottle bhar li?!"*
 - **Aarav (halfway out the door):** *"School mein bhar lunga!"*
 - **SFX:** Door latch clicks shut.
+
+---
+
+## Scene 2: School Assembly Ground (0:35 – 0:55)
+
+**Shot 1 — Back-to-Front Glide & Close-Up (School Assembly Ground, `day` lighting):**
+- Wide back-view of students facing the stage in prayer (`namaste`), smoothly gliding around to **Aarav's** direct front view, hands folded, eyes shut. Ambient morning prayer murmur.
+- Aarav's *right eye* cracks open 25% to peek ahead.
+
+**Shot 2 — Quick POV Cut:**
+- Three rows diagonally ahead, **Ananya** stands in the girls' line, eyes closed, adjusting her ribbon with one hand.
+
+**Shot 3 — Snap Close-Up:**
+- **SFX:** Sharp **WHISTLE (`PEEEEP!`)**!
+- **PT Sir (Off-screen):** *"Oye Verma! Yeh prayer ho rahi hai ya C.I.D. ki duty? Aankh band kar!"*
+- Aarav instantly snaps his eye shut.
+- **Aarav (VO, dry & real):**
+  > *"School mein sabse mushkil kaam Maths nahi hota... mushkil yeh hota hai ki kisi ko bina dekhe dekhna. Aur usse bhi mushkil—jab subah ka ek moza hi na mile."*
 
 ---
 
